@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>六、溶液の性質</title>
+<link href="../chapter_shared.css" rel="stylesheet"/>
+<style>
+  body {
+    font-family:"Hiragino Kaku Gothic ProN",sans-serif;
+    max-width:900px;
+    margin:0 auto;
+    padding:32px;
+    line-height:1.7;
+    color:#111
+  }
+  h1,h2,h3{margin:16px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+  ol,ul{margin:0 0 12px 24px}
+</style>
+<style>
+  :root{
+    --ink:#0f172a;
+    --muted:#475569;
+    --border:#e2e8f0;
+    --bg:#ffffff;
+    --accent:#2563eb;
+  }
+  html,body{background:var(--bg);color:var(--ink);}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    max-width:900px;
+    margin:0 auto;
+    padding:28px;
+    line-height:1.85
+  }
+  h1{
+    font-size:clamp(24px,3.6vw,34px);
+    margin:0 0 1rem;
+    border-left:6px solid var(--accent);
+    padding-left:12px
+  }
+  h2,h3,h4{
+    margin:1.1rem 0 0.5rem;
+    border-left:4px solid var(--accent);
+    padding-left:10px
+  }
+  body>p:first-of-type{
+    font-size:clamp(22px,3.2vw,30px);
+    font-weight:700;
+    margin:0 0 0.75rem;
+    border-left:6px solid var(--accent);
+    padding-left:12px
+  }
+  p{margin:0 0 0.6rem}
+  ol,ul{margin:0.2rem 0 0.9rem 1.4rem}
+  li{margin:0.25rem 0}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:1rem 0;
+    border:1px solid var(--border)
+  }
+  th,td{
+    border:1px solid var(--border);
+    padding:8px 10px;
+    vertical-align:top
+  }
+  tbody tr:nth-child(even){background:#fbfdff}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{padding:0}
+    body>p:first-of-type{border-color:#000}
+    h1,h2,h3,h4{border-color:#000}
+    .page-break-start{break-before:page;page-break-before:always;}
+    .page-break-end{break-after:page;page-break-after:always;}
+    .keep-with-next{break-after:avoid;page-break-after:avoid;}
+    .keep-together{break-inside:avoid;page-break-inside:avoid;}
+  }
+</style>
+<link href="../../../common/style_base.css" rel="stylesheet"/>
+<script defer="" src="../../../common/script.js"></script>
+<style>
+  a { pointer-events:auto; }
+  .teacher-underline{
+    text-decoration-line:underline;
+    text-decoration-style:wavy;
+    text-decoration-color:#0ea5e9;
+  }
+</style>
+<script>
+  (function(){
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});
+    }catch(e){}
+    document.addEventListener('DOMContentLoaded',function(){
+      document.body.classList.remove('teacher-mode');
+    });
+  })();
+</script>
+<script id="default-student-on-load">
+(function(){
+  try{
+    var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+    keys.forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});
+    localStorage.removeItem('teacher_auth');
+  }catch(e){}
+  window.addEventListener("DOMContentLoaded",()=>{
+    document.body.classList.remove("teacher","teacher-mode","print-teacher");
+    document.body.classList.add("student");
+  });
+})();
+</script>
+<style id="line-height-img-tools">
+:root { --lh: 1.85; }
+.h-3lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 3); }
+.h-6lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 6); }
+.h-9lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 9); }
+.h-14lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 14); }
+.fig img { max-width: 100%; height: auto; }
+</style>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--border:#e2e8f0;--bg:#ffffff;--accent:#2563eb;}
+figure{
+  margin:1rem 0;
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:10px;
+  background:#f8fafc
+}
+figure img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+figcaption{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:0.95rem
+}
+.note{
+  border-left:4px solid var(--accent);
+  background:#f0f7ff;
+  padding:10px 12px;
+  border-radius:8px;
+  margin:10px 0
+}
+hr{
+  border:none;
+  border-top:1px dashed var(--border);
+  margin:24px 0
+}
+h1,h2,h3{clear:both}
+</style>
+</head>
+<body class="student">
+<header class="site">
+  <div>
+    <strong>溶液の性質</strong>
+  </div>
+  <div>
+    <button class="btn btn-primary" id="btn-teacher">
+      モード切替
+    </button>
+    <button class="btn" id="btn-print">
+      印刷
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <h1>六、溶液の性質</h1>
+
+  <h2>一、溶解</h2>
+
+  <h3>1. 溶液と溶解</h3>
+  <p>物質が液体中に均一に溶け込む現象を<strong>溶解</strong>という。溶けている物質を<strong>溶質</strong>、液体を<strong>溶媒</strong>といい、溶解によってできた混合物を<strong>溶液</strong>という。</p>
+
+  <h3>2. 溶解の仕組み</h3>
+
+  <h4>(1) イオン結晶の溶解</h4>
+  <p>イオン結晶は、水中で電離してできたイオンが、水分子と水和することによって溶解する。</p>
+  <ul>
+    <li><strong>電離</strong>：物質が水溶液中でイオンに分かれる現象。</li>
+    <li><strong>電解質</strong>：水などの液体に溶けて電離する物質。</li>
+    <li><strong>非電解質</strong>：水などの液体に溶けて電離しない物質。</li>
+  </ul>
+
+  <h4>(2) 分子の溶解</h4>
+  <p>極性があり、水和されやすい部分（親水基）をもつ分子は、水分子と静電気的な引力で結び付く。</p>
+  <ul>
+    <li><strong>極性分子の溶解</strong>：極性の強い分子は水中で電離し，電離したイオンは水和によって安定化され，水によく溶ける。</li>
+    <li><strong>非電解質の溶解</strong>：分子全体として電離はしないが，分子内に親水基をもち，水分子との相互作用で溶解する。</li>
+  </ul>
+
+  <h3>3. 固体の溶解度</h3>
+
+  <h4>(1) 溶解平衡</h4>
+  <p>溶解の速さと析出の速さが等しくなり，見かけ上溶解も析出も起こらない状態を<strong>溶解平衡</strong>という。</p>
+
+  <h4>(2) 飽和溶液</h4>
+  <p>溶媒に溶質が限界まで溶けた溶液を<strong>飽和溶液</strong>という。飽和溶液では<strong>溶解平衡</strong>が成立している。</p>
+
+  <h4>(3) 固体の溶解度の表し方</h4>
+  <p>(質量)溶解度:溶媒 100 g に溶ける溶質の最大質量 g で表す。</p>
+  <p>一般に、温度が高いほど溶解度が大きくなるものが多い。</p>
+
+  
+  <h4>(4) 溶解度積 K<sub>sp</sub></h4>
+  <p>難溶性塩の飽和水溶液では，固体 ⇄ イオンの間で溶解平衡が成り立っている。このとき，平衡にあるイオンのモル濃度を用いて定義される定数を<strong>溶解度積</strong>という。</p>
+  <p>例えば，1 価の陽イオン A<sup>+</sup> と 1 価の陰イオン B<sup>−</sup> からなる塩 AB が</p>
+  <p style="margin-left:1.4em;">AB(s) ⇄ A<sup>+</sup>(aq) + B<sup>−</sup>(aq)</p>
+  <p>と電離しているとき，溶解度積 K<sub>sp</sub> は次のように定義される。</p>
+  <div class="note">
+    <p>K<sub>sp</sub> = [A<sup>+</sup>][B<sup>−</sup>]</p>
+  </div>
+  <p>より一般に，塩 A<sub>a</sub>B<sub>b</sub> が</p>
+  <p style="margin-left:1.4em;">A<sub>a</sub>B<sub>b</sub>(s) ⇄ a A<sup>z+</sup>(aq) + b B<sup>z−</sup>(aq)</p>
+  <p>と電離するとき，</p>
+  <div class="note">
+    <p>K<sub>sp</sub> = [A<sup>z+</sup>]<sup>a</sup>[B<sup>z−</sup>]<sup>b</sup></p>
+  </div>
+  <p>溶解度積は温度によってのみ決まり，同じ温度では一定の値をとる。</p>
+  <p>モル溶解度 s（mol/L）とイオン濃度の関係の例：</p>
+  <ul>
+    <li>AgCl：AgCl(s) ⇄ Ag<sup>+</sup> + Cl<sup>−</sup> のとき，[Ag<sup>+</sup>] = [Cl<sup>−</sup>] = s より，K<sub>sp</sub> = s<sup>2</sup></li>
+    <li>CaF<sub>2</sub>：CaF<sub>2</sub>(s) ⇄ Ca<sup>2+</sup> + 2F<sup>−</sup> のとき，[Ca<sup>2+</sup>] = s，[F<sup>−</sup>] = 2s より，K<sub>sp</sub> = 4s<sup>3</sup></li>
+  </ul>
+  <p>溶解度積を用いると，沈殿が生じるかどうかの判定や，難溶性塩の溶解度の計算を行うことができる。</p>
+  <p><strong>例1：</strong>Ag<sub>2</sub>CrO<sub>4</sub>のモル溶解度（mol/L）を求めよ。ただし、Ag<sub>2</sub>CrO<sub>4</sub>の溶解度積は3.2×10<sup>-11</sup>(mol/L)<sup>3</sup>とする。</p>
+  <p><strong>例2：</strong>Ag<sup>＋</sup>の濃度が4.0×10<sup>ー5</sup>mol/L、Clーの濃度が5.0×10<sup>ー6</sup>mol/Lのとき、沈殿が生成するか判断せよ。AgClの溶解度積は1.8×10<sup>ー10</sup>(mol/L)<sup>2</sup>とする。</p>
+  <h4>(5) 溶解度曲線</h4>
+  <p>溶解度と温度との関係を表すグラフを<strong>溶解度曲線</strong>という。</p>
+  <figure>
+    <img src="assets/601.png" alt="601溶解度曲線の例" class="h-6lines">
+    <figcaption>溶解度曲線（イメージ）</figcaption>
+  </figure>
+
+  <h4>(6) 溶解度と質量百分率</h4>
+  <p>溶質の質量を <em>w<sub>質</sub></em>、溶液の質量を <em>w<sub>液</sub></em>、溶媒の質量を <em>w<sub>媒</sub></em> とし、溶解度を <em>s</em>（g / 100 g 水）とすると，</p>
+  <div class="note">
+    <p>飽和溶液 100 g 中の溶質の質量百分率：</p>
+    <p>w<sub>質</sub>/w<sub>液</sub> = s/(100 + s),  w<sub>質</sub>/w<sub>媒</sub> = s/100</p>
+  </div>
+
+  <h4>【計算問題 ── 溶解度について】</h4>
+  <p><strong>例1：</strong> NaCl の溶解度は，80℃で 38 g である。80℃の NaCl 飽和溶液 100 g から同温度で水を 20 g 蒸発させたとき、析出する NaCl の質量は何 g か。</p>
+  <div class="eq-area solubility-answer-area" style="border:1px solid #94a3b8; border-radius:6px; padding:12px 16px; margin:8px 0 20px; min-height:100px; box-sizing:border-box; break-inside:avoid;">
+    <div class="teacher-only">蒸発した水 20 g に対応する NaCl が析出する。<br>析出量：20 × 38 / 100 = <strong>7.6 g</strong>。</div>
+  </div>
+
+  <p><strong>例2：</strong> 硫酸銅(II) CuSO<sub>4</sub> の溶解度は，80℃において 56 g である。硫酸銅(II)五水和物 CuSO<sub>4</sub>・5H<sub>2</sub>O 100 g を完全に溶解させて 80℃の飽和水溶液をつくるには，何 g の水が必要か。（H=1, O=16, S=32, Cu=64）</p>
+  <div class="eq-area solubility-answer-area" style="border:1px solid #94a3b8; border-radius:6px; padding:12px 16px; margin:8px 0 20px; min-height:180px; box-sizing:border-box; break-inside:avoid;">
+    <div class="teacher-only">CuSO<sub>4</sub>・5H<sub>2</sub>O の式量：250（CuSO<sub>4</sub>：160，結晶水：90）。<br>CuSO<sub>4</sub>：100 × 160 / 250 = 64 g；結晶水：100 × 90 / 250 = 36 g。<br>飽和に必要な水：64 × 100 / 56 ≈ 114.3 g。<br>追加する水：114.3 − 36 ≈ <strong>78.3 g</strong>。</div>
+  </div>
+
+  <h4>【計算問題 ── 温度変化による結晶の析出量】</h4>
+  <p><strong>例1：</strong> KNO<sub>3</sub> の溶解度は，20℃で 30 g，80℃で 160 g である。80℃の KNO<sub>3</sub> 飽和溶液 100 g を 20℃まで冷却したとき，析出する KNO<sub>3</sub> 結晶の質量は何 g か。</p>
+  <div class="eq-area solubility-answer-area" style="border:1px solid #94a3b8; border-radius:6px; padding:12px 16px; margin:8px 0 20px; min-height:100px; box-sizing:border-box; break-inside:avoid;">
+    <div class="teacher-only">水の質量：100 ÷ (100 + 160) × 100 ≈ 38.46 g。<br>80℃で溶けている KNO<sub>3</sub>：100 − 38.46 = 61.54 g。<br>20℃で溶けている KNO<sub>3</sub>：38.46 × 30 ÷ 100 ≈ 11.54 g。<br>析出量：61.54 − 11.54 = <strong>50.0 g</strong>。</div>
+  </div>
+
+  <p><strong>例2：</strong> 硫酸銅(II) CuSO<sub>4</sub> の溶解度は，60℃で 40 g，20℃で 20 g である。60℃の CuSO<sub>4</sub> 飽和溶液 280 g を 20℃に冷却したとき，析出する硫酸銅(II)五水和物 CuSO<sub>4</sub>・5H<sub>2</sub>O の質量は何 g か。ただし Cu=64, S=32, H=1, O=16 とする。</p>
+  <div class="eq-area solubility-answer-area" style="border:1px solid #94a3b8; border-radius:6px; padding:12px 16px; margin:8px 0 20px; min-height:180px; box-sizing:border-box; break-inside:avoid;">
+    <div class="teacher-only">初めの CuSO<sub>4</sub>：280 × 40 / 140 = 80 g；水：280 × 100 / 140 = 200 g。<br>五水和物が x g 析出すると，CuSO<sub>4</sub> は 160x / 250 g，水は 90x / 250 g 減少する。<br>20℃の飽和条件：(80 − 160x / 250) / (200 − 90x / 250) = 20 / 100。<br>80 − 0.64x = 40 − 0.072x より，x = 5000 / 71 ≈ <strong>70.4 g</strong>。</div>
+  </div>
+
+  <h3>4. 気体の溶解度</h3>
+
+  <h4>(1) 気体の溶解</h4>
+  <p>一般に，温度が低く，溶媒に接する気体の圧力が高いほど，気体は溶けやすい。</p>
+
+  <h4>(2) 気体の溶解度の表し方</h4>
+  <p>気体の溶解度は，所定の温度と圧力の下で，溶媒に溶解した気体の量を，物質量，質量，または標準状態に換算した体積によって表す。</p>
+
+  <h4>(3) ヘンリーの法則</h4>
+  <p>溶媒と反応せず，溶解度の小さい気体では，温度が一定のとき，一定量の溶媒に溶ける気体の分子数・物質量・質量は，その気体の圧力に比例する。</p>
+  <p>混合気体の場合は，その気体の<strong>分圧</strong>に比例する。</p>
+
+  <p><strong>例1：</strong> 
+  <figure>
+    <img src="assets/602.png" alt="602例１" class="h-6lines">
+    <figcaption>例１</figcaption>
+  </figure>
+
+  <p><strong>例2：</strong> 20℃, 1.0×10<sup>5</sup> Pa で，水 1.0 L に対する窒素 N<sub>2</sub> の溶解度は 6.8×10<sup>−4</sup> mol である。同じ温度で，5.0×10<sup>5</sup> Pa の空気が水 2.0 L に接しているとき，水に溶けている窒素の質量は何 g か。ただし，空気中の窒素は 80% とする。</p>
+
+  <hr/>
+
+  <h2>二、希薄溶液の性質</h2>
+
+  <h3>1. 蒸気圧降下</h3>
+  <p>不揮発性の物質を溶かした希薄溶液の蒸気圧は，純溶媒の蒸気圧より低くなる。この現象を<strong>蒸気圧降下</strong>という。</p>
+
+  <h3>2. 沸点上昇</h3>
+
+  <h4>(1) 沸騰と沸点</h4>
+  <p>一定の大気圧のもとで液体を加熱していくと，温度が高くなるにつれて蒸気圧が高くなる。蒸気圧が大気圧に等しくなると，液体の表面だけでなく内部からも蒸発が起こる。この現象が<strong>沸騰</strong>であり，沸騰の起こる温度が<strong>沸点</strong>である。</p>
+
+  <h4>(2) 沸点上昇</h4>
+  <p>不揮発性の物質を溶かした希薄溶液の沸点は，純溶媒の沸点より高くなる。この現象を<strong>沸点上昇</strong>という。原因として蒸気圧降下である。</p>
+
+  <p>希薄溶液の沸点上昇量（旧：沸点上昇度） Δt<sub>b</sub> は，溶解しているすべての溶質粒子の<strong>質量モル濃度</strong> <em>m</em> に比例する。</p>
+  <div class="note">
+    <p>Δt<sub>b</sub> = K<sub>b</sub> m</p>
+    <ul>
+      <li>K<sub>b</sub>：モル沸点上昇（溶媒の種類に固有の値）。濃度が 1 mol/kg のときの沸点上昇量（旧：沸点上昇度）。</li>
+      <li>m：質量モル濃度（mol/kg）</li>
+    </ul>
+  </div>
+  <p>質量モル濃度 m を求める際は，電離や会合の効果を考える必要がある。</p>
+
+  <p><strong>例：</strong> （沸点上昇を利用した計算問題）</p>
+
+  <h3>3. 凝固点降下</h3>
+  <p>不揮発性の物質を溶かした希薄溶液の凝固点は，純溶媒の凝固点より低くなる。この現象を<strong>凝固点降下</strong>という。</p>
+  <p>希薄溶液の凝固点降下量（旧：凝固点降下度） Δt<sub>f</sub> は，溶解しているすべての溶質粒子の質量モル濃度 m に比例する。</p>
+  <div class="note">
+    <p>Δt<sub>f</sub> = K<sub>f</sub> m</p>
+    <ul>
+      <li>K<sub>f</sub>：モル凝固点降下（溶媒の種類に固有の値）。濃度が 1 mol/kg のときの凝固点降下量（旧：凝固点降下度）。</li>
+    </ul>
+  </div>
+  <p>質量モル濃度 m を求める際は，電離や会合の効果を考える必要がある。</p>
+
+  <figure>
+    <img src="assets/603.png" alt="603冷却曲線" class="h-14lines">
+    <figcaption>603冷却曲線</figcaption>
+  </figure>
+
+  <p><strong>例1：</strong> <figure>
+    <img src="assets/604.png" alt="604" class="h-9lines" >
+    <figcaption>604</figcaption>
+  </figure></p>
+  <p><strong>例2：</strong></p>
+  <p>次の ①〜⑤ の物質 1 g を，それぞれ 1 L の水に溶かした溶液のうち，凝固点が最も高いものはどれか。（H=1, C=12, N=14, O=16, K=39, Ca=40, Cl=35.5）</p>
+  <ol>
+    <li>グルコース</li>
+    <li>硝酸カリウム</li>
+    <li>尿素</li>
+    <li>塩化カルシウム</li>
+    <li>スクロース</li>
+  </ol>
+
+  <p><strong>例3：</strong> ベンゼン 50 g に非電解質の物質 A 0.42 g を溶かしたところ，溶液の凝固点は 0.51℃ 降下した。ベンゼンのモル凝固点降下 K<sub>f</sub> は 5.1 K・kg/mol であるとき，A の分子量を求めよ。</p>
+
+  <h3>4. 浸透圧 Π</h3>
+
+  <h4>(1) 浸透と浸透圧</h4>
+  <p><strong>半透膜</strong>：溶液中のある成分は通すが，他の成分は通さない膜。</p>
+  <p><strong>浸透</strong>：水分子が半透膜を通って水溶液側に移動する現象。</p>
+  <figure>
+    <img src="assets/605.png" alt="浸透と浸透圧の模式図"  class="h-14lines">
+    <figcaption>浸透と浸透圧の模式図</figcaption>
+  </figure>
+
+  <h4>(2) ファントホッフの法則</h4>
+  <p>希薄溶液の浸透圧は溶液のモル濃度と対温度に比例し，溶媒や溶質の種類には無関係である。電解質水溶液の場合は，生じたイオンと電離しないで残った溶質を合わせた全体のモル濃度と絶対温度とに比例する。</p>
+  <div class="note">
+    <p>ΠV = nRT</p>
+    <p>Π = (n/V)RT = cRT</p>
+    <ul>
+      <li>Π：浸透圧</li>
+      <li>V：溶液の体積</li>
+      <li>n：溶質の物質量</li>
+      <li>c：モル濃度（n/V）</li>
+    </ul>
+  </div>
+
+  <h4>(3) 浸透圧と分子量</h4>
+  <p>浸透圧の測定は，デンプンなど高分子の平均分子量の測定によく利用される。</p>
+
+  <p><strong>例：</strong> <figure>
+    <img src="assets/606.png" alt="例題" class="h-14lines" >
+    <figcaption>例題</figcaption>
+  </figure></p>
+
+  <hr/>
+
+  <h2>三、コロイド</h2>
+
+  <h3>1. コロイド粒子</h3>
+  <p>分散媒中に分散している粒子のうち，粒径が 1 nm 程度から 100 nm 程度のものを<strong>コロイド粒子</strong>という。このような粒子が分散した系を<strong>コロイド溶液</strong>（コロイド）という。</p>
+  <figure>
+    <img src="assets/607.png" alt="607" class="h-3lines" >
+    <figcaption>607</figcaption>
+  </figure>
+
+  <h3>2. コロイドの分類</h3>
+
+  <h4>(1) 分散質と分散媒による分類</h4>
+  <figure>
+    <img src="assets/608.png" alt="例題" class="h-6lines" >
+    <figcaption>608</figcaption>
+  </figure>
+
+  <h4>(2) 流動性による分類</h4>
+  <figure>
+    <img src="assets/609.png" alt="例題" >
+    <figcaption>609</figcaption>
+  </figure>
+
+  <h4>(3) 水和性による分類</h4>
+  <ul>
+    <li><strong>疎水コロイド</strong>：水和しにくいコロイド。例：金属の水酸化物，粘土など（主に無機物質）。</li>
+    <li><strong>親水コロイド</strong>：水和しやすいコロイド。例：デンプン，タンパク質など（主に有機物質）。</li>
+  </ul>
+
+  <h4>(4) 構造による分類</h4>
+  <figure>
+    <img src="assets/610.png" alt="例題"  class="h-6lines">
+    <figcaption>610</figcaption>
+  </figure>
+
+  <h3>3. コロイド溶液の性質</h3>
+
+  <h4>(1) チンダル現象</h4>
+  <p>コロイド溶液に光を当てると，光の通路が明るく見える現象を<strong>チンダル現象</strong>という。コロイド粒子による光の散乱が原因である。</p>
+
+  <h4>(2) ブラウン運動</h4>
+  <p>コロイド粒子が，水分子などとの衝突によって不規則な熱運動を行う現象を<strong>ブラウン運動</strong>という。</p>
+
+  <h4>(3) 電気泳動</h4>
+  <p>電場中でコロイド粒子が帯電して電極の一方に移動する現象を<strong>電気泳動</strong>という。</p>
+
+  <h4>(4) 透析</h4>
+  <p>半透膜を用いて，コロイド粒子とそれより小さいイオンや分子とを分離する操作を<strong>透析</strong>という。</p>
+
+  <h4>(5) 保護コロイド</h4>
+  <p>疎水コロイドに親水コロイドを加えると沈殿しにくくなる。このような働きをもつ親水コロイドを特に<strong>保護コロイド</strong>という。</p>
+
+  <h4>(6) 疎水コロイドと凝析</h4>
+  <p>疎水コロイドに少量の電解質を加えると沈殿する現象を<strong>凝析</strong>という。</p>
+  <figure>
+    <img src="assets/611.png" alt="例題" class="h-6lines" >
+    <figcaption>611</figcaption>
+  </figure>
+
+  <h4>(7) 親水コロイドと塩析</h4>
+  <p>親水コロイドに多量の電解質を加えると沈殿する現象を<strong>塩析</strong>という。</p>
+  <figure>
+    <img src="assets/612.png" alt="例題"  class="h-6lines" >
+    <figcaption>612</figcaption>
+  </figure>
+
+</main>
+
+<p></p>
+
+<script id="sanitize-print-button">
+document.addEventListener('DOMContentLoaded', function () {
+  var btnTeacher = document.getElementById('btn-teacher');
+  var oldBtn = document.getElementById('btn-print');
+  if (!oldBtn) return;
+
+  var btn = oldBtn.cloneNode(true);
+  btn.type = 'button';
+  btn.removeAttribute('onclick');
+  if (btn.tagName.toLowerCase() === 'a') btn.setAttribute('href', '#');
+  oldBtn.parentNode.replaceChild(btn, oldBtn);
+
+  let printing = false;
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (printing) return;
+    printing = true;
+    const isTeacher = document.body.classList.contains('teacher-mode') || document.body.classList.contains('teacher');
+    document.body.classList.toggle('print-teacher', isTeacher);
+    document.body.classList.toggle('print-student', !isTeacher);
+    requestAnimationFrame(function () {
+      window.print();
+      setTimeout(function () {
+        printing = false;
+        document.body.classList.remove('print-teacher','print-student');
+      }, 1200);
+    });
+  }, { capture: true, passive: false });
+});
+</script>
+</body>
+</html>

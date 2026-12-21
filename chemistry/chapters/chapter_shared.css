@@ -1,0 +1,155 @@
+/* Shared visibility and print rules for chemistry chapter pages */
+
+.teacher-only{display:none;}
+.student-only{display:initial;}
+sup,
+sub{
+  font-size:0.75em;
+  line-height:0;
+  position:relative;
+  vertical-align:baseline;
+}
+sup{
+  top:-0.45em;
+}
+sub{
+  bottom:-0.2em;
+}
+body.teacher-mode .teacher-only,
+body.teacher .teacher-only{display:initial;}
+body.teacher-mode .student-only,
+body.teacher .student-only{display:none !important;}
+body.teacher-mode .blank-inline.has-cloze.student-only,
+body.teacher .blank-inline.has-cloze.student-only{
+  display:inline-block !important;
+}
+body.teacher-mode .blank-inline.has-cloze.student-only .cloze,
+body.teacher .blank-inline.has-cloze.student-only .cloze{
+  color:#1e3a8a !important;
+}
+body.teacher-mode .blank-inline.has-cloze.student-only + .teacher-only,
+body.teacher .blank-inline.has-cloze.student-only + .teacher-only{
+  display:none !important;
+}
+body.teacher-mode p.teacher-only,
+body.teacher-mode div.teacher-only,
+body.teacher-mode section.teacher-only,
+body.teacher-mode article.teacher-only,
+body.teacher-mode table.teacher-only,
+body.teacher-mode ol.teacher-only,
+body.teacher-mode ul.teacher-only,
+body.teacher p.teacher-only,
+body.teacher div.teacher-only,
+body.teacher section.teacher-only,
+body.teacher article.teacher-only,
+body.teacher table.teacher-only,
+body.teacher ol.teacher-only,
+body.teacher ul.teacher-only{display:block;}
+body.teacher-mode span.teacher-only,
+body.teacher-mode a.teacher-only,
+body.teacher-mode em.teacher-only,
+body.teacher-mode strong.teacher-only,
+body.teacher-mode code.teacher-only,
+body.teacher .teacher-only span,
+body.teacher span.teacher-only,
+body.teacher a.teacher-only,
+body.teacher em.teacher-only,
+body.teacher strong.teacher-only,
+body.teacher code.teacher-only{display:inline !important;}
+
+.blank-inline.has-cloze{
+  display:inline-block;
+  min-width:6em;
+  min-height:1.6em;
+  padding:2px 10px;
+  border:1px solid var(--border, #cbd5e1);
+  border-bottom:2px solid #94a3b8;
+  border-radius:4px;
+  background:#ffffff;
+  text-align:center;
+  vertical-align:baseline;
+  cursor:pointer;
+}
+body:not(.teacher-mode) .blank-inline.has-cloze{
+  color:inherit !important;
+  text-shadow:none !important;
+  user-select:none !important;
+  pointer-events:auto !important;
+}
+body:not(.teacher-mode) .blank-inline.has-cloze *:not(.cloze){
+  color:inherit !important;
+  border-color:inherit !important;
+}
+.blank-inline.has-cloze .cloze{
+  display:inline-block;
+  width:100%;
+  font-weight:700;
+  color:transparent !important;
+  text-shadow:none !important;
+  white-space:nowrap;
+}
+.blank-inline.has-cloze .cloze.revealed{
+  color:#1e3a8a !important;
+}
+.auto-cloze-line{
+  margin:0.35rem 0 0.8rem;
+}
+.auto-cloze-line .blank-inline{
+  min-width:7em;
+}
+
+@media print {
+  body.print-teacher .student-only,
+  body.teacher-mode.print-teacher .student-only {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body:not(.teacher-mode) .teacher-only {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.teacher-mode .teacher-only {
+    visibility: visible !important;
+  }
+  body.teacher-mode p.teacher-only,
+  body.teacher-mode div.teacher-only,
+  body.teacher-mode section.teacher-only,
+  body.teacher-mode article.teacher-only,
+  body.teacher-mode table.teacher-only,
+  body.teacher-mode ol.teacher-only,
+  body.teacher-mode ul.teacher-only {
+    display: block !important;
+  }
+  body.teacher-mode li.teacher-only {
+    display: list-item !important;
+  }
+
+  body.print-student .teacher-only {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.print-teacher .teacher-only {
+    visibility: visible !important;
+    display: initial !important;
+  }
+  body.print-teacher p.teacher-only,
+  body.print-teacher div.teacher-only,
+  body.print-teacher section.teacher-only,
+  body.print-teacher article.teacher-only,
+  body.print-teacher table.teacher-only,
+  body.print-teacher ol.teacher-only,
+  body.print-teacher ul.teacher-only,
+  body.print-teacher figure.teacher-only {
+    display: block !important;
+  }
+  body.print-teacher li.teacher-only {
+    display: list-item !important;
+  }
+  body.print-teacher span.teacher-only,
+  body.print-teacher a.teacher-only,
+  body.print-teacher em.teacher-only,
+  body.print-teacher strong.teacher-only,
+  body.print-teacher code.teacher-only {
+    display: inline !important;
+  }
+}

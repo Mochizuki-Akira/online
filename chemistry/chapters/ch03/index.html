@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>三、固体の構造（結晶格子）</title>
+<link href="../chapter_shared.css" rel="stylesheet"/>
+<!-- 页面基础排版 -->
+<style>
+  body {
+    font-family:"Hiragino Kaku Gothic ProN",sans-serif;
+    max-width:900px;
+    margin:0 auto;
+    padding:32px;
+    line-height:1.7;
+    color:#111
+  }
+  h1,h2,h3{margin:16px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+  ol,ul{margin:0 0 12px 24px}
+</style>
+<!-- 色彩主题与打印分页 -->
+<style>
+  :root{
+    --ink:#0f172a;
+    --muted:#475569;
+    --border:#e2e8f0;
+    --bg:#ffffff;
+    --accent:#2563eb;
+  }
+  html,body{background:var(--bg);color:var(--ink);}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    max-width:900px;
+    margin:0 auto;
+    padding:28px;
+    line-height:1.85
+  }
+  h1{
+    font-size:clamp(24px,3.6vw,34px);
+    margin:0 0 1rem;
+    border-left:6px solid var(--accent);
+    padding-left:12px
+  }
+  h2,h3,h4{
+    margin:1.1rem 0 0.5rem;
+    border-left:4px solid var(--accent);
+    padding-left:10px
+  }
+  body>p:first-of-type{
+    font-size:clamp(22px,3.2vw,30px);
+    font-weight:700;
+    margin:0 0 0.75rem;
+    border-left:6px solid var(--accent);
+    padding-left:12px
+  }
+  p{margin:0 0 0.6rem}
+  ol,ul{margin:0.2rem 0 0.9rem 1.4rem}
+  li{margin:0.25rem 0}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:1rem 0;
+    border:1px solid var(--border)
+  }
+  th,td{
+    border:1px solid var(--border);
+    padding:8px 10px;
+    vertical-align:top
+  }
+  tbody tr:nth-child(even){background:#fbfdff}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{padding:0}
+    body>p:first-of-type{border-color:#000}
+    h1,h2,h3,h4{border-color:#000}
+    .page-break-start{break-before:page;page-break-before:always;}
+    .page-break-end{break-after:page;page-break-after:always;}
+    .keep-with-next{break-after:avoid;page-break-after:avoid;}
+    .keep-together{break-inside:avoid;page-break-inside:avoid;}
+    body.student table.teacher-only{
+      display:table !important;
+      visibility:visible !important;
+    }
+    body.student table.teacher-only thead{
+      display:table-header-group !important;
+      visibility:visible !important;
+    }
+    body.student table.teacher-only tbody{
+      display:table-row-group !important;
+      visibility:visible !important;
+    }
+    body.student table.teacher-only tr{
+      display:table-row !important;
+      visibility:visible !important;
+    }
+    body.student table.teacher-only th,
+    body.student table.teacher-only td{
+      display:table-cell !important;
+      visibility:visible !important;
+    }
+  }
+</style>
+<link href="../../../common/style_base.css" rel="stylesheet"/>
+<script defer="" src="../../../common/script.js"></script>
+<style>
+  a { pointer-events:auto; }
+  /* 教師向け情報：学生モードではデータ文字のみ隠す（枠・表頭は残す） */
+  .teacher-only{display:revert !important;}
+  /* 学生モード：表頭などは見せるがデータを非表示 */
+  .student .teacher-only th{color:inherit;}
+  .student .teacher-only td,
+  .student .teacher-only tbody *{
+    color:transparent;
+  }
+  /* 学生も見える項目（show-student を付与） */
+  .student .teacher-only .show-student{
+    color:var(--ink);
+  }
+  .student .teacher-only td{
+    border-color:var(--border);
+  }
+  .student .teacher-only sup,
+  .student .teacher-only sub{
+    color:transparent;
+  }
+  .student .teacher-only td.show-student,
+  .student .teacher-only td.show-student *,
+  .student .teacher-only th.show-student,
+  .student .teacher-only th.show-student *{
+    color:var(--ink);
+  }
+  /* 教師モード：全て表示 */
+  .teacher-mode .teacher-only th,
+  .teacher-mode .teacher-only td,
+  .teacher-mode .teacher-only *{
+    visibility:visible;
+    color:inherit;
+  }
+  .teacher-underline{
+    text-decoration-line:underline;
+    text-decoration-style:wavy;
+    text-decoration-color:#0ea5e9;
+  }
+</style>
+<script>
+  (function(){
+    // 清理历史持久化键
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});
+    }catch(e){}
+    document.addEventListener('DOMContentLoaded',function(){
+      document.body.classList.remove('teacher-mode');
+    });
+  })();
+</script>
+<script id="default-student-on-load">
+(function(){
+  try{
+    var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+    keys.forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});
+    localStorage.removeItem('teacher_auth');
+  }catch(e){}
+  window.addEventListener("DOMContentLoaded",()=>{
+    document.body.classList.remove("teacher","teacher-mode","print-teacher");
+    document.body.classList.add("student");
+  });
+})();
+</script>
+<style id="line-height-img-tools">
+:root { --lh: 1.85; } /* 行距对应正文行高 */
+.h-3lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 3); }
+.h-6lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 6); }
+.h-12lines { height: auto; width: auto; max-height: calc(1em * var(--lh) * 12); }
+.fig img { max-width: 100%; height: auto; }
+</style>
+<!-- 图片/布局相关样式 -->
+<style>
+:root{--ink:#0f172a;--muted:#475569;--border:#e2e8f0;--bg:#ffffff;--accent:#2563eb;}
+figure{
+  margin:1rem 0;
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:10px;
+  background:#f8fafc
+}
+figure img{
+  display:block;
+  width:100%;
+  height:auto
+}
+figcaption{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:0.95rem
+}
+.note{
+  border-left:4px solid var(--accent);
+  background:#f0f7ff;
+  padding:10px 12px;
+  border-radius:8px;
+  margin:10px 0
+}
+hr{
+  border:none;
+  border-top:1px dashed var(--border);
+  margin:24px 0
+}
+
+/* === Right-side image layout === */
+figure.side{
+  float:right;
+  max-width:36%;
+  min-width:240px;
+  margin:0.1rem 0 0.6rem 0.9rem;
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:10px;
+  background:#f8fafc;
+  text-align:center
+}
+figure.side img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:8px;
+  box-shadow:0 0 4px #ccc;
+  margin:0.2rem auto
+}
+/* Ensure headings start on a new row, not beside floats */
+h1,h2,h3{clear:both}
+/* Mobile: fall back to single-column */
+@media (max-width: 900px){
+  figure.side{
+    float:right;
+    max-width:36%;
+    min-width:240px;
+    margin:0.1rem 0 0.6rem 0.9rem;
+    border:1px solid var(--border);
+    padding:10px;
+    border-radius:10px;
+    background:#f8fafc;
+    text-align:center
+  }
+}
+@media print{
+  figure.side{
+    float:right;
+    max-width:36%;
+    min-width:240px;
+    margin:0.1rem 0 0.6rem 0.9rem;
+    border:1px solid var(--border);
+    padding:10px;
+    border-radius:10px;
+    background:#f8fafc;
+    text-align:center
+  }
+}
+
+/* --- 修正：避免右侧浮动与后续图片重叠/错位 --- */
+figure:not(.side){clear: both;}        /* 普通图片总是在任何浮动之下开始 */
+@media (max-width: 900px){
+  figure:not(.side){clear: none;}
+}
+</style>
+<style>
+  /* === 教師向け：学生には空白として見えるメモ === */
+.teacher-note-blank {
+  display: block;
+  margin: 12px 0;
+  position: relative;
+}
+
+/* 教師模式：正常显示文字 */
+.teacher-mode .teacher-note-blank {
+  color: #0f172a !important;
+  height: auto !important;
+  border-bottom: none !important;
+  text-decoration-line:underline;
+}
+
+/* 学生模式：内容隐藏 + 留白 */
+.student .teacher-note-blank {
+  color: transparent !important;   /* 文字不可见 */
+  height: 16em !important;          /* ← 空白高度，可自定义 */
+  border-bottom: 1px dotted #cbd5e1; 
+  margin: 16px 0;
+}
+/* 并排图片区块 */
+.three-cols{
+  display:flex;
+  gap:12px;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+.three-cols figure{
+  flex:1 1 0;
+  min-width:160px;
+}
+@media (max-width: 720px){
+  .three-cols{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body class="student">
+<header class="site">
+<div>
+<strong>固体の構造（結晶格子）</strong>
+</div>
+<div>
+<button class="btn btn-primary" id="btn-teacher">
+      モード切替
+    </button>
+<button class="btn" id="btn-print">
+      印刷
+    </button>
+</div>
+</header>
+<main>
+<h1>三、固体の構造（結晶格子）</h1>
+
+<h2>一、結晶の基本概念</h2>
+<figure class="side">
+  <img alt="結晶格子と単位格子" class="h-6lines" src="assets/image1.png"/>
+  <figcaption>図1　結晶格子と単位格子</figcaption>
+</figure>
+<p>結晶：構成粒子（原子・イオン・分子）が三次元的に規則正しく並んでいる固体。</p>
+<p>例：NaCl、Cu、氷。</p>
+<p>↔ 非晶質（アモルファス）：構成粒子の配列に空間的な規則性のない固体物質。一定の融点を示さず，融解・凝固が徐々に進行する。</p>
+<p>単位格子：結晶構造を空間的に繰り返す最小単位。</p>
+<p>配位数：1 個の粒子のまわりに最も近い粒子の数。</p>
+<p>充填率：単位格子の体積に対する，原子体積の割合（％）。</p>
+
+<h2>二、金属結晶</h2>
+<figure>
+  <img alt="体心・面心・六方最密構造の比較" class="h-12lines" src="assets/image2.png"/>
+  <figcaption>図2　体心立方格子／面心立方格子／六方最密構造</figcaption>
+</figure>
+<table class="teacher-only">
+  <thead>
+    <tr>
+      <th class="show-student">構造</th>
+      <th>単位格子に含まれる原子数</th>
+      <th>配位数</th>
+      <th>格子一辺 a と原子半径 r の関係</th>
+      <th>充填率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="show-student">体心立方格子</td>
+      <td>2</td>
+      <td>8</td>
+      <td>a = 4r/√3</td>
+      <td>68%</td>
+    </tr>
+    <tr>
+      <td class="show-student">面心立方格子</td>
+      <td>4</td>
+      <td>12</td>
+      <td>a = 2√2 r</td>
+      <td>74%</td>
+    </tr>
+    <tr>
+      <td class="show-student">六方最密構造</td>
+      <td>2</td>
+      <td>12</td>
+      <td>―</td>
+      <td>74%</td>
+    </tr>
+  </tbody>
+</table>
+<div class="exercise">
+  <p><strong>例題：</strong>鉄の結晶は体心立方格子で作られる。単位格子の一辺の長さを 2.9 × 10<sup>−8</sup> cm とするとき，鉄の密度は何 g/cm³ か。Fe = 56，アボガドロ定数 6.0 × 10<sup>23</sup> /mol。</p>
+</div>
+
+<section class="page-break-start">
+  <h2>三、イオン結晶</h2>
+  <p>代表的なイオン結晶の格子構造（CsCl型、NaCl型、ZnS型）を示す。</p>
+  <figure>
+    <img alt="CsCl型、NaCl型、ZnS型の構造" class="h-12lines" src="assets/image3.png"/>
+    <figcaption>図3　CsCl型・NaCl型・ZnS型の結晶構造</figcaption>
+  </figure>
+  <table class="teacher-only">
+    <thead>
+      <tr>
+        <th class="show-student">構造</th>
+        <th>単位格子に含まれる各イオン数</th>
+        <th>配位数</th>
+        <th class="show-student">特徴</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="show-student">CsCl型</td>
+        <td>Cs<sup>+</sup> 1 / Cl<sup>−</sup> 1</td>
+        <td>8</td>
+        <td class="show-student">体心立方配列，陰陽イオンが交互に隣接</td>
+      </tr>
+      <tr>
+        <td class="show-student">NaCl型</td>
+        <td>Na<sup>+</sup> 4 / Cl<sup>−</sup> 4</td>
+        <td>6</td>
+        <td class="show-student">面心立方配列，立方八面体孔を陽イオンが占有</td>
+      </tr>
+      <tr>
+        <td class="show-student">ZnS型</td>
+        <td>Zn<sup>2+</sup> 4 / S<sup>2−</sup> 4</td>
+        <td>4</td>
+        <td class="show-student">立方最密配列の半分の四面体孔に陽イオン</td>
+      </tr>
+    </tbody>
+  </table>
+  <figure>
+    <img alt="NaCl格子に関する演習" class="h-12lines" src="assets/image4.png"/>
+    <figcaption>図4　NaCl 単位格子の配列と密度計算に関する演習</figcaption>
+  </figure>
+</section>
+
+<h2>四、共有結合の結晶</h2>
+<p>炭素原子は 4 個の不対電子を使い，他の炭素原子と共有結合し，正四面体を基本単位とした立体構造をつくる。</p>
+<div class="three-cols">
+  <figure>
+    <img alt="ダイヤモンド構造" class="h-3lines" src="assets/image7.png"/>
+    <figcaption>図5　ダイヤモンド構造</figcaption>
+  </figure>
+  <figure>
+    <img alt="SiO2構造" class="h-3lines" src="assets/image5.png"/>
+    <figcaption>図6　SiO<sub>2</sub> 構造</figcaption>
+  </figure>
+  <figure>
+    <img alt="ダイヤモンドの単位格子" class="h-3lines" src="assets/image6.png"/>
+    <figcaption>図7　ダイヤモンドの単位格子</figcaption>
+  </figure>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:nowrap;">
+  <div style="flex:1 1 55%;min-width:240px;">
+    <p>炭素原子は 3 個の不対電子を使い，他の炭素原子と共有結合し，正六角形を基本単位とした層状構造をつくる。平面同士はファンデルワールス力でつながっている。</p>
+  </div>
+  <figure style="flex:0 0 32%;min-width:180px;max-width:280px;margin:0;">
+    <img alt="黒鉛構造" class="h-8lines" src="assets/image8.png"/>
+    <figcaption>図8　黒鉛の層状構造</figcaption>
+  </figure>
+</div>
+
+<h2>五、練習</h2>
+<figure>
+  <img alt="金属結晶の原子数に関する選択問題" class="h-8lines" src="assets/image9.png"/>
+  <figcaption>図9　金属結晶の原子数に関する演習</figcaption>
+</figure>
+<figure>
+  <img alt="Cu2O 結晶の密度計算に関する選択問題" class="h-7lines" src="assets/image10.png"/>
+  <figcaption>図10　Cu<sub>2</sub>O 結晶の密度に関する演習</figcaption>
+</figure>
+</main>
+<p></p>
+<script id="sanitize-print-button">
+document.addEventListener('DOMContentLoaded', function () {
+  var oldBtn = document.getElementById('btn-print');
+  if (!oldBtn) return;
+
+  var btn = oldBtn.cloneNode(true);
+  btn.type = 'button';
+  btn.removeAttribute('onclick');
+  if (btn.tagName.toLowerCase() === 'a') btn.setAttribute('href', '#');
+  oldBtn.parentNode.replaceChild(btn, oldBtn);
+
+  let printing = false;
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (printing) return;
+    printing = true;
+    requestAnimationFrame(function () {
+      window.print();
+      setTimeout(function () {
+        printing = false;
+      }, 1200);
+    });
+  }, { capture: true, passive: false });
+});
+</script>
+</body>
+</html>
