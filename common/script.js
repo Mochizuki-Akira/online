@@ -93,58 +93,39 @@
     toggleBtn.title = '课后会整理并上传完整版内容';
   }
 
-  function ensureWatermarkStyles(){
-    if(document.getElementById('online-watermark-style')) return;
-    const style = document.createElement('style');
-    style.id = 'online-watermark-style';
-    style.textContent = `
-      .online-watermark-layer{
-        position:fixed;
-        inset:0;
-        z-index:0;
-        pointer-events:none;
-        display:grid;
-        grid-template-columns:repeat(3, 1fr);
-        align-content:space-evenly;
-        justify-items:center;
-        overflow:hidden;
-      }
-      .online-watermark-tile{
-        transform:rotate(-24deg);
-        color:rgba(46,105,160,0.10);
-        font-size:1.2rem;
-        font-weight:700;
-        letter-spacing:0.04em;
-        white-space:nowrap;
-        user-select:none;
-      }
-      body > *{
-        position:relative;
-        z-index:1;
-      }
-      @media (max-width:720px){
-        .online-watermark-layer{
-          grid-template-columns:repeat(2, 1fr);
-        }
-        .online-watermark-tile{
-          font-size:0.95rem;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
   function renderCourseWatermark(){
-    if(!isOnlineChemistryChapterPage()) return;
-    if(document.querySelector('.online-watermark-layer')) return;
-    ensureWatermarkStyles();
-
+    if (!isOnlineChemistryChapterPage() &&
+        !/\/math\/(science|arts)\/ch\d{2}\//.test(location.pathname)) return;
+    if (document.querySelector('.online-watermark-layer')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      body > .online-watermark-layer {
+        position: fixed; inset: 0; z-index: 999;
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(5, 1fr); place-items: center;
+        pointer-events: none; user-select: none; overflow: hidden;
+        color: rgba(54,92,131,.105); font: bold 21px Arial, sans-serif;
+        letter-spacing: 2px;
+      }
+      .online-watermark-layer > span { transform: rotate(-24deg); }
+      @media screen and (max-width: 650px) {
+        body > .online-watermark-layer { grid-template-columns: repeat(2,1fr); font-size: 16px; }
+        .online-watermark-layer > span:nth-child(n+11) { display: none; }
+      }
+      @media print {
+        body > .online-watermark-layer {
+          display: grid !important; position: fixed !important;
+          print-color-adjust: exact; -webkit-print-color-adjust: exact;
+          font-size: 16pt;
+        }
+      }`;
+    document.head.appendChild(style);
     const layer = document.createElement('div');
     layer.className = 'online-watermark-layer';
-    for(let i = 0; i < 18; i += 1){
+    layer.setAttribute('aria-hidden','true');
+    for(let i = 0; i < 15; i++){
       const item = document.createElement('span');
-      item.className = 'online-watermark-tile';
-      item.textContent = '無断転載禁止 ｜ WANG';
+      item.textContent = 'WANG';
       layer.appendChild(item);
     }
     document.body.appendChild(layer);
