@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜数列</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js"></script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{background:var(--bg);color:var(--ink);}
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .page-header .summary{display:none;}
+    .chapter-actions{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .chapter-actions a{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:40px;
+      padding:8px 14px;
+      border-radius:10px;
+      background:#1d4ed8;
+      color:#fff;
+      font-weight:800;
+      box-shadow:0 12px 20px rgba(29,78,216,0.16);
+    }
+    .chapter-actions a.secondary{
+      background:#f1f5f9;
+      color:#0f172a;
+      border:1px solid rgba(15,23,42,0.08);
+      box-shadow:none;
+    }
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{margin:10px 0 6px;font-size:1.05rem;}
+    p{margin:0 0 8px;line-height:1.8;}
+    .math-block{
+      margin:4px 0 8px;
+      padding:0;
+      border:none;
+      background:transparent;
+      text-align:center;
+    }
+    .math-blank{
+      margin:4px auto 10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:#fff;
+      width:fit-content;
+      min-width:360px;
+      text-align:center;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.12);
+    }
+    .math-blank.tight{
+      min-width:220px;
+    }
+    .sum-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px 18px;
+      margin:6px 0 10px;
+    }
+    .sum-item{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      flex-wrap:nowrap;
+    }
+    .sum-item .lhs{
+      white-space:nowrap;
+      font-size:1.05rem;
+    }
+    .sum-item .math-blank{
+      margin:0;
+      min-width:250px;
+    }
+    .insert-note{
+      margin:8px 0 10px;
+      padding:10px 12px;
+      border:1px solid rgba(15,23,42,0.25);
+      border-radius:10px;
+      background:#fff;
+    }
+    .insert-note .title{
+      margin:0 0 6px;
+      font-weight:800;
+      color:#1d4ed8;
+    }
+    .answer-space{
+      margin:6px 0 10px;
+      padding:10px;
+      border:1px dashed var(--border);
+      border-radius:10px;
+      min-height:140px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .eq-area{
+      margin:6px 0 12px;
+      padding:10px 12px;
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.2);
+    }
+    .eq-area p{margin:4px 0;}
+    body:not(.teacher-mode) .eq-area{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{
+      color:transparent !important;
+    }
+    body:not(.teacher-mode) .math-blank{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .math-blank *{
+      color:transparent !important;
+    }
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+      .sum-grid{grid-template-columns:1fr;}
+      .sum-item{justify-content:flex-start;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜数列</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学</p>
+      <h1>数列</h1>
+      
+    </div>
+
+    <section class="section-card">
+      <h2>一、等差数列・等比数列</h2>
+      <h3>等差数列</h3>
+      <p>初項 \(a_1\), 公差 \(d\), 項数 \(n\) の等差数列 \(\{a_n\}\) について</p>
+      <div class="math-block">\[a_n=a_1+(n-1)d\]</div>
+      <p>各項の和 \(S_n=\)</p>
+      <div class="math-blank">\[\frac{n(a_1+a_n)}{2}=\frac{n\{2a_1+(n-1)d\}}{2}\]</div>
+      <div class="math-block">\[2a_n=a_{n-1}+a_{n+1}\]</div>
+
+      <h3>等比数列</h3>
+      <p>初項 \(a_1\), 公比 \(r\) の等比数列 \(\{a_n\}\) について</p>
+      <div class="math-block">\[a_n=a_1r^{n-1}\]</div>
+      <p>各項の和 \(S_n=\)</p>
+      <div class="math-blank tight">\[
+        \frac{a_1(1-r^n)}{1-r}\ (r\ne1),\quad na_1\ (r=1)
+      \]</div>
+      <div class="math-block">\[a_n^2=a_{n-1}\cdot a_{n+1}\]</div>
+
+      <h3>\(S_n\) と \(a_n\) の関係</h3>
+      <div class="practice-block">
+        <p>&lt;例1&gt;</p>
+        <p>(1)</p>
+        <div class="math-block problem-block">\[S_n=2n^2-2n-1\quad(n\ge1)\]</div>
+        <p>(2)</p>
+        <div class="math-block problem-block">\[S_n=2n-1\quad(n\ge1)\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\(a_n=S_n-S_{n-1}\) を用いる。</p>
+        <p>(1)</p>
+        <p>\[
+          S_n=2n^2-2n-1\ \Rightarrow\ a_n=
+          \begin{cases}
+            -1 & (n=1)\\
+            4n-4 & (n\ge2)
+          \end{cases}
+        \]</p>
+        <p>(2)</p>
+        <p>\[
+          S_n=2n-1\ \Rightarrow\ a_n=
+          \begin{cases}
+            1 & (n=1)\\
+            2 & (n\ge2)
+          \end{cases}
+        \]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、和の公式</h2>
+      <h3>\(\Sigma\) の定義</h3>
+      <div class="math-block">\[\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n\]</div>
+
+      <h3>\(\Sigma\) の公式</h3>
+      <div class="sum-grid">
+        <div class="sum-item">
+          <span class="lhs">\(\sum_{k=1}^{n}c=\)</span>
+          <span class="math-blank tight">\[nc\]</span>
+        </div>
+        <div class="sum-item">
+          <span class="lhs">\(\sum_{k=1}^{n}k=\)</span>
+          <span class="math-blank tight">\[\frac{1}{2}n(n+1)\]</span>
+        </div>
+        <div class="sum-item">
+          <span class="lhs">\(\sum_{k=1}^{n}k^2=\)</span>
+          <span class="math-blank tight">\[\frac{1}{6}n(n+1)(2n+1)\]</span>
+        </div>
+        <div class="sum-item">
+          <span class="lhs">\(\sum_{k=1}^{n}k^3=\)</span>
+          <span class="math-blank tight">\[\left\{\frac{1}{2}n(n+1)\right\}^{2}\]</span>
+        </div>
+      </div>
+
+      <h3>\(\Sigma\) の性質</h3>
+      <div class="math-block">\[\sum_{k=1}^{n}(a_k+b_k)=\sum_{k=1}^{n}a_k+\sum_{k=1}^{n}b_k\]</div>
+      <div class="math-block">\[\sum_{k=1}^{n}pa_k=p\sum_{k=1}^{n}a_k\quad (p\text{ は定数})\]</div>
+
+      <div class="practice-block">
+        <p>&lt;例2&gt;</p>
+        <div class="math-block problem-block">\[\sum_{k=1}^{n}(k+1)(k+2)\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\[
+          (k+1)(k+2)=k^2+3k+2
+        \]</p>
+        <p>\[
+          \sum_{k=1}^{n}(k+1)(k+2)
+          =\sum_{k=1}^{n}(k^2+3k+2)
+        \]</p>
+        <p>\[
+          =\frac{n(n+1)(2n+1)}{6}
+          +\frac{3n(n+1)}{2}
+          +2n
+          =\frac{n(n+2)(n+7)}{3}
+        \]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、数列の和</h2>
+      <h3>絶対値つき数列の和</h3>
+      <div class="practice-block">
+        <p>&lt;例3&gt; 初項 \(38\), 公差 \(-4\) の等差数列を \(\{a_n\}\) とし、\(\sum_{k=1}^{20}|a_k|\) を求めなさい。</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\(a_k=38+(k-1)(-4)=42-4k\)。</p>
+        <p>\[
+          (a_1,\ldots,a_{10})=(38,34,\ldots,2),\quad
+          (a_{11},\ldots,a_{20})=(-2,-6,\ldots,-38)
+        \]</p>
+        <p>よって絶対値をとると前半と後半が同じ和になる。</p>
+        <p>\[
+          \sum_{k=1}^{20}|a_k|=2\sum_{j=1}^{10}(42-4j)=2\cdot 200=400
+        \]</p>
+        </div>
+      </div>
+
+      <h3>部分分数分解</h3>
+      <div class="practice-block">
+        <p>&lt;例4&gt;</p>
+        <div class="math-block problem-block">\[S_n=\sum_{k=1}^{n}\frac{1}{k(k+1)}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\[
+          \frac{1}{k(k+1)}=\frac1k-\frac{1}{k+1}
+        \]</p>
+        <p>\[
+          S_n=\sum_{k=1}^{n}\left(\frac1k-\frac{1}{k+1}\right)
+          =1-\frac{1}{n+1}
+          =\frac{n}{n+1}
+        \]</p>
+        </div>
+      </div>
+
+      <div class="practice-block">
+        <p>&lt;例5&gt;</p>
+        <div class="math-block problem-block">\[S_n=\frac{1}{1\cdot4}+\frac{1}{4\cdot7}+\frac{1}{7\cdot10}+\cdots+\frac{1}{(3n-2)(3n+1)}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\[
+          \frac{1}{(3k-2)(3k+1)}=\frac13\left(\frac{1}{3k-2}-\frac{1}{3k+1}\right)
+        \]</p>
+        <p>\[
+          S_n=\frac13\sum_{k=1}^{n}\left(\frac{1}{3k-2}-\frac{1}{3k+1}\right)
+          =\frac13\left(1-\frac{1}{3n+1}\right)
+          =\frac{n}{3n+1}
+        \]</p>
+        </div>
+      </div>
+
+      <div class="practice-block">
+        <p>&lt;例6&gt;</p>
+        <div class="math-block problem-block">\[S_n=\sum_{k=1}^{n}\frac{1}{\sqrt{k}+\sqrt{k+1}}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\[
+          \frac{1}{\sqrt{k}+\sqrt{k+1}}
+          =\sqrt{k+1}-\sqrt{k}
+        \]</p>
+        <p>\[
+          S_n=\sum_{k=1}^{n}(\sqrt{k+1}-\sqrt{k})
+          =\sqrt{n+1}-1
+        \]</p>
+        </div>
+      </div>
+
+      <h3>等比数列 \(\times\) 等差数列</h3>
+      <div class="practice-block">
+        <p>&lt;例7&gt;</p>
+        <div class="math-block problem-block">\[S_n=1\cdot2+3\cdot2^2+5\cdot2^3+\cdots+(2n-1)\cdot2^n\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+        <p>\[
+          S_n=\sum_{k=1}^{n}(2k-1)2^k
+          =2\sum_{k=1}^{n}k2^k-\sum_{k=1}^{n}2^k
+        \]</p>
+        <p>\[
+          \sum_{k=1}^{n}k2^k=(n-1)2^{n+1}+2,\quad
+          \sum_{k=1}^{n}2^k=2^{n+1}-2
+        \]</p>
+        <p>\[
+          S_n=(2n-3)2^{n+1}+6
+        \]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、漸化式（以下、\(a_1=1\) とおく）</h2>
+
+      <div class="insert-note">
+        <p class="title">型 1</p>
+        <div class="math-block">\[a_{n+1}=a_n+f(n)\]</div>
+        <p>&lt;例&gt; \(a_{n+1}=a_n+3n\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\[
+            a_n=a_1+\sum_{k=1}^{n-1}3k
+            =1+\frac{3n(n-1)}{2}
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">型 2</p>
+        <div class="math-block">\[a_{n+1}=a_nf(n)\]</div>
+        <p>&lt;例&gt; \(na_{n+1}=(n+2)a_n\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\[
+            \frac{a_{n+1}}{a_n}=\frac{n+2}{n}
+            \Rightarrow
+            a_n=\prod_{k=1}^{n-1}\frac{k+2}{k}
+            =\frac{n(n+1)}{2}
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">型 3</p>
+        <div class="math-block">\[a_{n+1}=pa_n+q\]</div>
+        <p>&lt;例&gt; \(a_{n+1}=3a_n+2\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\(b_n=a_n+1\) とおくと \(b_{n+1}=3b_n,\ b_1=2\)。</p>
+          <p>\[
+            b_n=2\cdot3^{n-1}
+            \Rightarrow
+            a_n=2\cdot3^{n-1}-1
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">型 4</p>
+        <div class="math-block">\[a_{n+1}=pa_n+qn+r\]</div>
+        <p>&lt;例&gt; \(a_{n+1}=3a_n+2n+1\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\(a_n\) の特解を \(-n-1\) とすると、\(b_n=a_n+n+1\) は</p>
+          <p>\[
+            b_{n+1}=3b_n,\quad b_1=3
+            \Rightarrow b_n=3^n
+          \]</p>
+          <p>\[
+            a_n=3^n-n-1
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">型 5</p>
+        <div class="math-block">\[a_{n+1}=pa_n+rq^n\]</div>
+        <p>&lt;例&gt; \(a_{n+1}=3a_n+3^n+1\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\(b_n=\dfrac{a_n}{3^{n-1}}\) とおくと</p>
+          <p>\[
+            b_{n+1}=b_n+1+3^{-n},\quad b_1=1
+          \]</p>
+          <p>\[
+            b_n=n+\frac12-\frac{1}{2\cdot3^{n-1}}
+          \]</p>
+          <p>\[
+            a_n=\frac{(2n+1)3^{n-1}-1}{2}
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">型 6</p>
+        <div class="math-block">\[a_{n+1}=\frac{ra_n}{pa_n+q}\]</div>
+        <p>&lt;例&gt; \(a_{n+1}=\frac{a_n}{2a_n+3}\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\(b_n=\dfrac1{a_n}\) とおくと</p>
+          <p>\[
+            b_{n+1}=2+3b_n,\quad b_1=1
+          \]</p>
+          <p>\[
+            b_n=2\cdot3^{n-1}-1
+            \Rightarrow
+            a_n=\frac{1}{2\cdot3^{n-1}-1}
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">型 7</p>
+        <div class="math-block">\[a_{n+1}=pa_n^k\]</div>
+        <p>&lt;例&gt; \(a_{n+1}=\frac{1}{2}a_n^2,\ a_1=1\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>\(b_n=\log_2 a_n\) とおく。</p>
+          <p>\[
+            b_{n+1}
+            =\log_2\left(\frac12a_n^2\right)
+            =-1+2\log_2 a_n
+            =2b_n-1
+          \]</p>
+          <p>\[
+            b_{n+1}=2b_n-1,\quad b_1=\log_2 1=0
+          \]</p>
+          <p>\[
+            b_{n+1}-1=2(b_n-1)
+            \Rightarrow
+            b_n-1=-2^{n-1}
+            \Rightarrow
+            b_n=1-2^{n-1}
+          \]</p>
+          <p>\[
+            a_n=2^{b_n}=2^{1-2^{n-1}}
+            =2^{-(2^{n-1}-1)}
+          \]</p>
+        </div>
+      </div>
+
+      <div class="insert-note">
+        <p class="title">3項間漸化式</p>
+        <div class="math-block">\[a_{n+2}+pa_{n+1}+qa_n=0\]</div>
+        <p>&lt;例&gt; \(a_{n+2}-3a_{n+1}+2a_n=0,\ a_1=1,\ a_2=3\)</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>この形の漸化式では、各項が「前の項の定数倍」の形でそろっているので、等比数列のような \(a_n=r^n\) を代入すると式全体を同じ形でそろえやすい。</p>
+          <p>特性方程式の方法は、まず \(a_n=r^n\) の形の解があると仮定して漸化式に代入し、\(r\) に関する方程式を作る方法である。</p>
+          <p>特性方程式 \(r^2-3r+2=0\) より \(r=1,2\)。</p>
+          <p>したがって \(1^n,2^n\) が基本解になり、その一次結合として一般解を \(a_n=A+B2^n\) とおける。</p>
+          <p>\[
+            a_n=A+B2^n
+          \]</p>
+          <p>\[
+            \begin{cases}
+              A+2B=1\\
+              A+4B=3
+            \end{cases}
+            \Rightarrow A=-1,\ B=1
+          \]</p>
+          <p>\[
+            a_n=2^n-1
+          \]</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
