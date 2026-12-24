@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜統計</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <style>
+    @media print {
+      body:not(.teacher-mode) .teacher-only { display: none !important; visibility: hidden !important; }
+      body.teacher-mode .teacher-only { display: block !important; visibility: visible !important; }
+      .section-card{
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+      }
+      .section-card + .section-card{
+        break-before: page;
+        page-break-before: always;
+      }
+      .inline-note-grid{
+        grid-template-columns:1fr !important;
+        gap:8px !important;
+      }
+      .inline-note-grid .right{
+        justify-self:start;
+      }
+      .dist-table.compact{
+        margin:4px 0;
+      }
+    }
+  </style>
+  <script id="default-student-on-load">
+  (function(){
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(function(k){ localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      localStorage.removeItem('teacher_auth');
+    }catch(e){}
+    window.addEventListener("DOMContentLoaded", function(){
+      document.body.classList.remove("teacher","teacher-mode","print-teacher");
+      document.body.classList.add("student");
+    });
+  })();
+  </script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{
+      background:var(--bg);
+      color:var(--ink);
+    }
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .page-header .summary{display:none;}
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{
+      margin:10px 0 6px;
+      font-size:1.05rem;
+    }
+    p{margin:0 0 8px;}
+    ol,ul{
+      margin:6px 0 10px 20px;
+      line-height:1.75;
+    }
+    .math-block{
+      margin:8px 0;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#f8fafc;
+      border:1px solid rgba(37,99,235,0.15);
+    }
+    .note{color:var(--muted);}
+    .dist-table{
+      width:100%;
+      border-collapse:collapse;
+      margin:10px 0;
+      text-align:center;
+      background:#fff;
+    }
+    .dist-table th,.dist-table td{
+      border:2px solid #0f172a;
+      padding:8px 10px;
+    }
+    .dist-table.compact{
+      width:auto;
+      margin:6px 0;
+      font-size:0.92rem;
+    }
+    .dist-table.compact th,.dist-table.compact td{
+      padding:5px 8px;
+      min-width:46px;
+    }
+    .inline-note-grid{
+      display:grid;
+      grid-template-columns:1.6fr 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    .inline-note-grid .left p:last-child{
+      margin-bottom:0;
+    }
+    .insert-note{
+      margin:10px 0 12px;
+      padding:12px 14px;
+      border:1px solid rgba(37,99,235,0.28);
+      border-radius:12px;
+      background:#f8fbff;
+    }
+    .insert-note .title{
+      margin:0 0 8px;
+      font-weight:800;
+      color:#1d4ed8;
+    }
+    .answer-space{
+      margin:12px 0;
+      padding:12px;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      min-height:220px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .answer-space.compact{
+      min-height:120px;
+      margin:8px 0;
+    }
+    .eq-area{
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      padding:10px 12px;
+      margin:10px 0;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.28);
+    }
+    .compact-answer p{
+      margin:4px 0;
+    }
+    .compact-answer .math-block{
+      margin:6px 0;
+      padding:8px 10px;
+    }
+    .compact-answer mjx-container[display="true"]{
+      margin:0.25em 0 !important;
+    }
+    .eq-blank{
+      display:inline-block;
+      min-width:120px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 12px;
+      vertical-align:middle;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.22);
+    }
+    body:not(.teacher-mode) .eq-area,
+    body:not(.teacher-mode) .eq-blank{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{
+      color:transparent !important;
+    }
+    .scatter-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+      margin:12px 0;
+    }
+    .scatter-card{
+      border:1px solid rgba(37,99,235,0.16);
+      border-radius:12px;
+      background:#fff;
+      padding:10px 10px 8px;
+    }
+    .scatter-card p{
+      margin:0 0 6px;
+      font-size:0.92rem;
+      font-weight:700;
+      text-align:center;
+    }
+    .scatter-plot{
+      position:relative;
+      aspect-ratio:1/1;
+      border-left:2px solid #0f172a;
+      border-bottom:2px solid #0f172a;
+      margin:6px 8px 2px 14px;
+    }
+    .scatter-plot .dot{
+      position:absolute;
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:#0f172a;
+      transform:translate(-50%,50%);
+    }
+    .scatter-card .caption{
+      margin:4px 0 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.88rem;
+      font-weight:400;
+    }
+    @media (max-width:640px){
+      .scatter-grid{grid-template-columns:1fr;}
+    }
+    @media print{
+      body.print-student .eq-area,
+      body.print-student .eq-blank{
+        color:transparent !important;
+        user-select:none;
+        pointer-events:none;
+      }
+      body.print-teacher .eq-area,
+      body.print-teacher .eq-blank{
+        color:inherit !important;
+        user-select:auto;
+        pointer-events:auto;
+      }
+    }
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+      .inline-note-grid{grid-template-columns:1fr;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜統計</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学</p>
+      <h1>統計</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、確率分布</h2>
+
+      <div class="subsection">
+        <h3>例題 1</h3>
+        <div class="insert-note">
+          <p class="title">要点：確率変数と確率分布</p>
+          <div class="inline-note-grid">
+            <div class="left">
+              <p>
+                試行の結果によって値が決まり、その値をとる確率が定まる変数 \(X\) を
+                <strong>確率変数</strong> という。
+                また、確率変数 \(X\) のとる値 \(x_1,x_2,\ldots,x_n\) と、
+                それぞれの確率 \(p_1,p_2,\ldots,p_n\) の対応を
+                <strong>確率分布</strong> という。
+              </p>
+              <p>確率分布は次のような表で表す。</p>
+            </div>
+            <div class="right">
+              <table class="dist-table compact">
+                <tr>
+                  <th>\(X\)</th>
+                  <th>\(x_1\)</th>
+                  <th>\(x_2\)</th>
+                  <th>\(x_3\)</th>
+                  <th>\(\cdots\)</th>
+                  <th>\(x_n\)</th>
+                  <th>計</th>
+                </tr>
+                <tr>
+                  <th>確率 \(P\)</th>
+                  <td>\(p_1\)</td>
+                  <td>\(p_2\)</td>
+                  <td>\(p_3\)</td>
+                  <td>\(\cdots\)</td>
+                  <td>\(p_n\)</td>
+                  <td>\(1\)</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="math-block">
+            \(p_1\ge 0,\;p_2\ge 0,\;\cdots,\;p_n\ge 0,\qquad p_1+p_2+\cdots+p_n=1\)
+          </div>
+          <p>
+            記法として、\(X\) が値 \(a\) をとる確率を \(P(X=a)\)、
+            \(a\) 以上 \(b\) 以下をとる確率を \(P(a\le X\le b)\) と表す。
+          </p>
+        </div>
+        <p>
+          赤玉 2 個と白玉 4 個が入っている袋から、3 個の玉を取り出す。
+          取り出した白玉の個数を \(X\) とするとき、\(X\) の確率分布を求めよ。
+          また、確率 \(P(X\ge2)\) を求めよ。
+        </p>
+
+        <h3>解答</h3>
+        <div class="answer-space compact student-only"></div>
+        <div class="teacher-only eq-area compact-answer">
+          <p>全事象の数は \({}_6C_3=20\)。白玉の個数を \(X\) とすると、\(X\) の取りうる値は \(X=1,2,3\) である。</p>
+
+          <p>\(P(X=1)=\dfrac{{}_4C_1\cdot{}_2C_2}{{}_6C_3}=\dfrac{4}{20}=\dfrac{1}{5}\)</p>
+          <p>\(P(X=2)=\dfrac{{}_4C_2\cdot{}_2C_1}{{}_6C_3}=\dfrac{12}{20}=\dfrac{3}{5}\)</p>
+          <p>\(P(X=3)=\dfrac{{}_4C_3\cdot{}_2C_0}{{}_6C_3}=\dfrac{4}{20}=\dfrac{1}{5}\)</p>
+
+          よって確率分布は次の通り：
+          <table class="dist-table" style="margin-top:8px;">
+            <tr>
+              <th>\(X\)</th>
+              <th>\(1\)</th>
+              <th>\(2\)</th>
+              <th>\(3\)</th>
+            </tr>
+            <tr>
+              <th>\(P\)</th>
+              <td>\(\frac{1}{5}\)</td>
+              <td>\(\frac{3}{5}\)</td>
+              <td>\(\frac{1}{5}\)</td>
+            </tr>
+          </table>
+
+          したがって
+          \[
+            P(X\ge 2)=P(X=2)+P(X=3)=\frac{3}{5}+\frac{1}{5}=\frac{4}{5}
+          \]
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、確率変数の平均（期待値）</h2>
+
+      <div class="subsection">
+        <h3>例題 2</h3>
+        <div class="insert-note">
+          <p class="title">要点：期待値の定義</p>
+          <p>
+            確率変数 \(X\) が \(x_1,x_2,\ldots,x_n\) をとり、それぞれの確率が
+            \(p_1,p_2,\ldots,p_n\) のとき、確率変数 \(X\) の平均（期待値）を
+            \(E(X)\) で表し、
+          </p>
+          <div class="math-block">
+            \(E(X)=x_1p_1+x_2p_2+\cdots+x_np_n\)
+          </div>
+          <p>と定義する。Σを用いると次のように書ける。</p>
+          <div class="math-block">
+            \(E(X)=\displaystyle\sum_{k=1}^{n}x_kp_k\)
+          </div>
+        </div>
+        <p>
+          次のような賞金が設定された 20 本のくじがある。くじを 1 本引くとき、
+          賞金 \(X\)（円）の平均を求めよ。
+        </p>
+        <table class="dist-table compact">
+          <tr>
+            <th>等級</th>
+            <th>賞金</th>
+            <th>本数</th>
+          </tr>
+          <tr>
+            <td>1等</td>
+            <td>10000円</td>
+            <td>1本</td>
+          </tr>
+          <tr>
+            <td>2等</td>
+            <td>1000円</td>
+            <td>3本</td>
+          </tr>
+          <tr>
+            <td>3等</td>
+            <td>100円</td>
+            <td>16本</td>
+          </tr>
+        </table>
+
+        <h3>解答</h3>
+        <div class="answer-space compact student-only"></div>
+        <div class="teacher-only eq-area">
+          賞金 \(X\) の確率分布は次の通りである。
+          <table class="dist-table compact" style="margin-top:6px;">
+            <tr>
+              <th>\(X\)</th>
+              <th>\(10000\)</th>
+              <th>\(1000\)</th>
+              <th>\(100\)</th>
+              <th>計</th>
+            </tr>
+            <tr>
+              <th>\(P\)</th>
+              <td>\(\frac{1}{20}\)</td>
+              <td>\(\frac{3}{20}\)</td>
+              <td>\(\frac{16}{20}\)</td>
+              <td>\(1\)</td>
+            </tr>
+          </table>
+
+          よって期待値は
+          \[
+            E(X)=10000\cdot\frac{1}{20}+1000\cdot\frac{3}{20}+100\cdot\frac{16}{20}
+            =730
+          \]
+          したがって、求める平均は
+          \[
+            730\text{円}
+          \]
+          である。
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、確率変数の分散と標準偏差</h2>
+
+      <div class="subsection">
+        <h3>例題 3</h3>
+        <div class="insert-note">
+          <p class="title">要点：分散と標準偏差</p>
+          <p>
+            確率変数 \(X\) の平均を \(m=E(X)\) とするとき、
+            分散 \(V(X)\) と標準偏差 \(\sigma(X)\) は次で定義される。
+          </p>
+          <div class="math-block">
+            \(V(X)=E\!\left((X-m)^2\right)=\displaystyle\sum_{k=1}^{n}(x_k-m)^2p_k\)
+          </div>
+          <div class="math-block">
+            \(\sigma(X)=\sqrt{V(X)}\)
+          </div>
+          <p>計算では次の公式もよく用いる。</p>
+          <div class="math-block">
+            \(V(X)=E(X^2)-\{E(X)\}^2\)
+          </div>
+        </div>
+        <p>
+          赤玉 2 個と白玉 4 個が入っている袋から、3 個の玉を取り出す。
+          取り出した白玉の個数を \(X\) とするとき、\(X\) の平均、分散、標準偏差を求めよ。
+        </p>
+
+        <h3>解答</h3>
+        <div class="answer-space compact student-only"></div>
+        <div class="teacher-only eq-area compact-answer">
+          例題1より、確率分布は
+          <table class="dist-table compact" style="margin-top:6px;">
+            <tr>
+              <th>\(X\)</th>
+              <th>\(1\)</th>
+              <th>\(2\)</th>
+              <th>\(3\)</th>
+              <th>計</th>
+            </tr>
+            <tr>
+              <th>\(P\)</th>
+              <td>\(\frac{1}{5}\)</td>
+              <td>\(\frac{3}{5}\)</td>
+              <td>\(\frac{1}{5}\)</td>
+              <td>\(1\)</td>
+            </tr>
+          </table>
+
+          \[
+            E(X)=1\cdot\frac{1}{5}+2\cdot\frac{3}{5}+3\cdot\frac{1}{5}=2
+          \]
+          \[
+            E(X^2)=1^2\cdot\frac{1}{5}+2^2\cdot\frac{3}{5}+3^2\cdot\frac{1}{5}
+            =\frac{14}{5}
+          \]
+          \[
+            V(X)=E(X^2)-\{E(X)\}^2=\frac{14}{5}-2^2=\frac{2}{5}
+          \]
+          \[
+            \sigma(X)=\sqrt{V(X)}=\sqrt{\frac{2}{5}}
+          \]
+          したがって、平均 \(2\)、分散 \(\frac{2}{5}\)、標準偏差 \(\sqrt{\frac{2}{5}}\)。
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、散布図と共分散・相関係数</h2>
+
+      <div class="subsection">
+        <div class="insert-note">
+          <p class="title">要点：散布図と相関</p>
+          <p>
+            2 つの変量 \(x,y\) の対応する値の組 \((x,y)\) を座標平面上に表した図を
+            <strong>散布図</strong> という。
+          </p>
+          <p>
+            散布図の点の並び方を見ると、2 つの変量の間にどのような関係があるかを大まかに判断できる。
+          </p>
+          <div class="scatter-grid">
+            <div class="scatter-card">
+              <p>正の相関</p>
+              <div class="scatter-plot" aria-hidden="true">
+                <span class="dot" style="left:14%; bottom:12%;"></span>
+                <span class="dot" style="left:22%; bottom:20%;"></span>
+                <span class="dot" style="left:30%; bottom:24%;"></span>
+                <span class="dot" style="left:38%; bottom:32%;"></span>
+                <span class="dot" style="left:47%; bottom:40%;"></span>
+                <span class="dot" style="left:55%; bottom:48%;"></span>
+                <span class="dot" style="left:66%; bottom:58%;"></span>
+                <span class="dot" style="left:76%; bottom:68%;"></span>
+              </div>
+              <p class="caption">一方が大きくなるほど他方も大きくなる傾向</p>
+            </div>
+            <div class="scatter-card">
+              <p>負の相関</p>
+              <div class="scatter-plot" aria-hidden="true">
+                <span class="dot" style="left:15%; bottom:74%;"></span>
+                <span class="dot" style="left:24%; bottom:64%;"></span>
+                <span class="dot" style="left:34%; bottom:58%;"></span>
+                <span class="dot" style="left:45%; bottom:48%;"></span>
+                <span class="dot" style="left:56%; bottom:42%;"></span>
+                <span class="dot" style="left:66%; bottom:30%;"></span>
+                <span class="dot" style="left:75%; bottom:22%;"></span>
+                <span class="dot" style="left:84%; bottom:14%;"></span>
+              </div>
+              <p class="caption">一方が大きくなるほど他方は小さくなる傾向</p>
+            </div>
+            <div class="scatter-card">
+              <p>相関がない</p>
+              <div class="scatter-plot" aria-hidden="true">
+                <span class="dot" style="left:18%; bottom:20%;"></span>
+                <span class="dot" style="left:25%; bottom:70%;"></span>
+                <span class="dot" style="left:34%; bottom:32%;"></span>
+                <span class="dot" style="left:41%; bottom:58%;"></span>
+                <span class="dot" style="left:52%; bottom:16%;"></span>
+                <span class="dot" style="left:58%; bottom:46%;"></span>
+                <span class="dot" style="left:71%; bottom:68%;"></span>
+                <span class="dot" style="left:80%; bottom:28%;"></span>
+              </div>
+              <p class="caption">はっきりした傾向が見られない</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insert-note">
+          <p class="title">要点：共分散と相関係数</p>
+          <p>
+            2 つの変量 \(X,Y\) の平均をそれぞれ \(m_X,m_Y\) とするとき、
+            偏差の積 \((X-m_X)(Y-m_Y)\) の平均を <strong>共分散</strong> という。
+          </p>
+          <div class="math-block">
+            \[
+              \operatorname{Cov}(X,Y)=E\!\left((X-m_X)(Y-m_Y)\right)
+            \]
+          </div>
+          <p>
+            共分散は相関の向きは分かるが、大きさだけでは比較しにくい。そこで、
+            共分散を標準偏差で割って無次元化した量を <strong>相関係数</strong> という。
+          </p>
+          <div class="math-block">
+            \[
+              r=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}
+            \]
+          </div>
+          <p>
+            相関係数 \(r\) は \(-1\le r\le 1\) を満たす。
+            \(r&gt;0\) なら正の相関、\(r&lt;0\) なら負の相関、\(r\) が 0 に近いほど相関は弱い。
+          </p>
+        </div>
+
+        <h3>例題 4</h3>
+        <p>
+          ある高校生 7 人について、1 か月にカレーライスを食べた回数を \(x\)、1 か月に読んだ本の冊数を
+          \(y\) として調べたところ、次の表のようになった。ただし、\(y\) は教科書・参考書・雑誌・漫画を除く。
+          \(x\) と \(y\) の相関係数 \(r\) を求めよ。ただし、\(\sqrt{2}=1.4\) とする。
+          また、\(x\) と \(y\) の間にどのような相関関係があるかを述べよ。
+        </p>
+        <table class="dist-table compact" style="margin-top:8px;">
+          <tr>
+            <th>高校生</th>
+            <th>A</th>
+            <th>B</th>
+            <th>C</th>
+            <th>D</th>
+            <th>E</th>
+            <th>F</th>
+            <th>G</th>
+          </tr>
+          <tr>
+            <th>カレーライス（回）</th>
+            <td>10</td><td>8</td><td>4</td><td>6</td><td>9</td><td>5</td><td>7</td>
+          </tr>
+          <tr>
+            <th>本（冊）</th>
+            <td>4</td><td>2</td><td>1</td><td>1</td><td>4</td><td>2</td><td>0</td>
+          </tr>
+        </table>
+
+        <h3>解答</h3>
+        <div class="answer-space compact student-only"></div>
+        <div class="teacher-only eq-area compact-answer">
+          <p>
+            まず、
+            \[
+              \bar{x}=\frac{10+8+4+6+9+5+7}{7}=\frac{49}{7}=7,\qquad
+              \bar{y}=\frac{4+2+1+1+4+2+0}{7}=\frac{14}{7}=2
+            \]
+            である。
+          </p>
+
+          <table class="dist-table" style="margin-top:8px;">
+            <tr>
+              <th>高校生</th>
+              <th>\(x\)</th>
+              <th>\(y\)</th>
+              <th>\(x-\bar{x}\)</th>
+              <th>\(y-\bar{y}\)</th>
+              <th>\((x-\bar{x})^2\)</th>
+              <th>\((y-\bar{y})^2\)</th>
+              <th>\((x-\bar{x})(y-\bar{y})\)</th>
+            </tr>
+            <tr><th>A</th><td>10</td><td>4</td><td>3</td><td>2</td><td>9</td><td>4</td><td>6</td></tr>
+            <tr><th>B</th><td>8</td><td>2</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><th>C</th><td>4</td><td>1</td><td>-3</td><td>-1</td><td>9</td><td>1</td><td>3</td></tr>
+            <tr><th>D</th><td>6</td><td>1</td><td>-1</td><td>-1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><th>E</th><td>9</td><td>4</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td></tr>
+            <tr><th>F</th><td>5</td><td>2</td><td>-2</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+            <tr><th>G</th><td>7</td><td>0</td><td>0</td><td>-2</td><td>0</td><td>4</td><td>0</td></tr>
+            <tr><th>合計</th><td>49</td><td>14</td><td></td><td></td><td>28</td><td>14</td><td>14</td></tr>
+          </table>
+
+          <p>
+            よって、
+            \[
+              r=\frac{\sum (x-\bar{x})(y-\bar{y})}{\sqrt{\sum (x-\bar{x})^2}\sqrt{\sum (y-\bar{y})^2}}
+              =\frac{14}{\sqrt{28}\sqrt{14}}
+              =\frac{1}{\sqrt{2}}
+              =\frac{\sqrt{2}}{2}
+              \fallingdotseq 0.7
+            \]
+            となる。
+          </p>
+          <p>
+            したがって、\(x\) と \(y\) の間には <strong>強い正の相関関係</strong> がある。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>五、確率変数の変換</h2>
+
+      <div class="subsection">
+        <div class="insert-note">
+          <p class="title">要点：確率変数 \(aX+b\) の平均・分散・標準偏差</p>
+          <p>\(a,b\) を定数とする。</p>
+          <div class="math-block">
+            \[
+              E(aX+b)=aE(X)+b,\qquad
+              V(aX+b)=a^2V(X),\qquad
+              \sigma(aX+b)=|a|\sigma(X)
+            \]
+          </div>
+          <p class="note">
+            この 3 公式は、確率分布の定義と
+            \(V(X)=E(X^2)-\{E(X)\}^2\) を用いて導ける。
+          </p>
+        </div>
+
+        <h3>例題 5</h3>
+        <p>
+          1 個のさいころを 1 回投げるときの出る目を \(X\) とする。
+          確率変数 \(X\) の平均、分散、標準偏差を求めよ。
+          また、\(Y=2X-1\) で定められる確率変数 \(Y\) の平均、分散、標準偏差を求めよ。
+        </p>
+
+        <h3>解答</h3>
+        <div class="answer-space compact student-only"></div>
+        <div class="teacher-only eq-area compact-answer">
+          <p>確率変数 \(X\) は次の確率分布に従う。</p>
+          <table class="dist-table compact" style="margin-top:6px;">
+            <tr>
+              <th>\(X\)</th>
+              <th>\(1\)</th>
+              <th>\(2\)</th>
+              <th>\(3\)</th>
+              <th>\(4\)</th>
+              <th>\(5\)</th>
+              <th>\(6\)</th>
+              <th>計</th>
+            </tr>
+            <tr>
+              <th>\(P\)</th>
+              <td>\(\frac{1}{6}\)</td>
+              <td>\(\frac{1}{6}\)</td>
+              <td>\(\frac{1}{6}\)</td>
+              <td>\(\frac{1}{6}\)</td>
+              <td>\(\frac{1}{6}\)</td>
+              <td>\(\frac{1}{6}\)</td>
+              <td>\(1\)</td>
+            </tr>
+          </table>
+
+          <p>したがって、</p>
+          \[
+            E(X)=\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=\frac{7}{2}
+          \]
+          \[
+            E(X^2)=\frac{1^2+2^2+3^2+4^2+5^2+6^2}{6}
+            =\frac{91}{6}
+          \]
+          \[
+            V(X)=E(X^2)-\{E(X)\}^2
+            =\frac{91}{6}-\left(\frac{7}{2}\right)^2
+            =\frac{35}{12}
+          \]
+          \[
+            \sigma(X)=\sqrt{V(X)}
+            =\sqrt{\frac{35}{12}}
+            =\frac{\sqrt{105}}{6}
+          \]
+
+          <p>また、\(Y=2X-1\) より、変換公式を用いて</p>
+          \[
+            E(Y)=E(2X-1)=2E(X)-1=2\cdot\frac{7}{2}-1=6
+          \]
+          \[
+            V(Y)=V(2X-1)=2^2V(X)=4\cdot\frac{35}{12}=\frac{35}{3}
+          \]
+          \[
+            \sigma(Y)=\sigma(2X-1)=|2|\sigma(X)
+            =2\cdot\frac{\sqrt{105}}{6}
+            =\frac{\sqrt{105}}{3}
+          \]
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>六、確率変数の和と期待値</h2>
+
+      <div class="subsection">
+        <div class="insert-note">
+          <p class="title">要点：確率変数の和の期待値</p>
+          <p>
+            2 つの確率変数 \(X,Y\) に対して、和 \(X+Y\) も確率変数である。
+            そして、\(X,Y\) が独立であるかどうかに関係なく、期待値について
+            次の公式が成り立つ。
+          </p>
+          <div class="math-block">
+            \[
+              E(X+Y)=E(X)+E(Y)
+            \]
+          </div>
+          <p class="note">
+            一般に、定数 \(a,b\) に対して
+            \[
+              E(aX+bY)=aE(X)+bE(Y)
+            \]
+            も成り立つ。
+          </p>
+        </div>
+
+        <h3>例題 6</h3>
+        <p>
+          2 個のさいころを同時に投げる。1 個目の出る目を \(X\)、2 個目の出る目を \(Y\) とするとき、
+          和 \(X+Y\) の期待値を求めよ。
+        </p>
+
+        <h3>解答</h3>
+        <div class="answer-space compact student-only"></div>
+        <div class="teacher-only eq-area compact-answer">
+          <p>
+            1 個のさいころの期待値は
+          </p>
+          <div class="math-block">
+            \[
+              E(X)=E(Y)=\frac{1+2+3+4+5+6}{6}=\frac{7}{2}
+            \]
+          </div>
+          <p>
+            よって、
+          </p>
+          <div class="math-block">
+            \[
+              E(X+Y)=E(X)+E(Y)=\frac{7}{2}+\frac{7}{2}=7
+            \]
+          </div>
+          <p>
+            したがって、求める期待値は \(7\) である。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

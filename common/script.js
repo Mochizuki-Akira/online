@@ -44,12 +44,8 @@
     return isChemistryChapterPage();
   }
 
-  function getCourseHomeUrl(){
-    return new URL("../../../index.html", window.location.href).href;
-  }
-
   function getOnlineChapterKey(){
-    const match = window.location.pathname.match(/\/(ch\d{2})\//);
+    const match = window.location.pathname.match(/\/(ch\d{2})(?:-[a-f0-9]+)?\//);
     return match ? match[1] : null;
   }
 
@@ -95,7 +91,7 @@
 
   function renderCourseWatermark(){
     if (!isOnlineChemistryChapterPage() &&
-        !/\/math\/(science|arts)\/ch\d{2}\//.test(location.pathname)) return;
+        !/\/math\/(science|arts)\/(?:sequence|ch\d{2}(?:-[a-f0-9]+)?)\//.test(location.pathname)) return;
     if (document.querySelector('.online-watermark-layer')) return;
     const style = document.createElement('style');
     style.textContent = `
@@ -214,56 +210,6 @@
     input.onkeydown=(e)=>{ if(e.key==='Enter')verify(); if(e.key==='Escape')close(); };
   }
 
-  function injectGlobalNavButtons(){
-    // 如果之前有固定悬浮按钮，先移除，改为放入页眉
-    const oldBox = document.getElementById("global-nav-buttons");
-    if(oldBox) oldBox.remove();
-
-    const headerRight = document.querySelector("header.site > div:last-child");
-    if(headerRight){
-      // 避免重复插入
-      if(!headerRight.querySelector("#btn-back")){
-        const backBtn = document.createElement("button");
-        backBtn.id = "btn-back";
-        backBtn.className = "btn";
-        backBtn.type = "button";
-        backBtn.textContent = "上一页";
-        backBtn.onclick = ()=>history.back();
-        headerRight.appendChild(backBtn);
-      }
-      if(!headerRight.querySelector("#btn-home")){
-        const homeBtn = document.createElement("button");
-        homeBtn.id = "btn-home";
-        homeBtn.className = "btn";
-        homeBtn.type = "button";
-        homeBtn.textContent = "主页面";
-        homeBtn.onclick = ()=>{
-          window.location.href = isOnlineChemistryChapterPage()
-            ? getCourseHomeUrl()
-            : new URL("../../index.html", window.location.href).href;
-        };
-        headerRight.appendChild(homeBtn);
-      }
-      return;
-    }
-
-    // 如果没有页眉，退化为旧的悬浮按钮
-    if(document.getElementById("global-nav-buttons")) return;
-    const box = document.createElement("div");
-    box.id = "global-nav-buttons";
-    box.innerHTML = `
-      <button class="nav-btn" id="btn-back">← 上一页</button>
-      <button class="nav-btn" id="btn-home">🏠 主页面</button>
-    `;
-    document.body.appendChild(box);
-    document.getElementById("btn-back").onclick = ()=>history.back();
-    document.getElementById("btn-home").onclick = ()=>{
-      window.location.href = isOnlineChemistryChapterPage()
-        ? getCourseHomeUrl()
-        : new URL("../../index.html", window.location.href).href;
-    };
-  }
-
   function isChemistryChapterPage(){
     const path = window.location.pathname;
     return path.includes('/chemistry/chapters/') && !path.includes('/chemistry/chapters/final-review/');
@@ -359,7 +305,6 @@
     setView('student');
     bindButtons();
     applyTeacherToggleAvailability();
-    injectGlobalNavButtons();   // ← 新增：全站统一按钮
     initChemistryCloze();
   }
 

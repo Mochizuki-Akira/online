@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜二次関数</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <style>
+    @media print {
+      body:not(.teacher-mode) .teacher-only { display: none !important; visibility: hidden !important; }
+      body.teacher-mode .teacher-only { display: block !important; visibility: visible !important; }
+    }
+  </style>
+  <script id="default-student-on-load">
+  (function(){
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(function(k){ localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      localStorage.removeItem('teacher_auth');
+    }catch(e){}
+    window.addEventListener("DOMContentLoaded", function(){
+      document.body.classList.remove("teacher","teacher-mode","print-teacher");
+      document.body.classList.add("student");
+    });
+  })();
+  </script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{
+      background:var(--bg);
+      color:var(--ink);
+    }
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{
+      margin:10px 0 6px;
+      font-size:1.05rem;
+    }
+    p{margin:0 0 8px; line-height:1.85;}
+    ol,ul{
+      margin:6px 0 10px 20px;
+      line-height:1.85;
+    }
+    .math-block{
+      margin:8px 0;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#f8fafc;
+      border:1px solid rgba(37,99,235,0.15);
+    }
+    .answer-space{
+      margin:10px 0;
+      padding:12px;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      min-height:140px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .maxmin-section .answer-space{
+      min-height:220px;
+    }
+    .note{color:var(--muted);}
+    .eq-area{
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      padding:10px 12px;
+      margin:10px 0;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.28);
+    }
+    .eq-blank{
+      display:inline-block;
+      min-width:120px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 12px;
+      vertical-align:middle;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.22);
+    }
+    body:not(.teacher-mode) .eq-area,
+    body:not(.teacher-mode) .eq-blank{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{
+      color:transparent !important;
+    }
+    @media print{
+      body.print-student .watermark-layer{
+        display:grid !important;
+        z-index:2 !important;
+      }
+      body.print-student .section-card{
+        background-color:#fff !important;
+      }
+      body.print-student .eq-area,
+      body.print-student .eq-blank{
+        color:transparent !important;
+        user-select:none;
+        pointer-events:none;
+      }
+      body.print-teacher .eq-area,
+      body.print-teacher .eq-blank{
+        color:inherit !important;
+        user-select:auto;
+        pointer-events:auto;
+      }
+      .math-block,
+      .answer-space{
+        break-inside:avoid;
+        page-break-inside:avoid;
+      }
+    }
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜二次関数</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学｜第1章</p>
+      <h1>二次関数</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、二次関数の表現形</h2>
+
+      <div class="subsection">
+        <h3>1. 基本の 3 つの形</h3>
+        <ol>
+          <li>一般形：<span class="eq-blank">\(y=ax^2+bx+c\)</span>　特徴：頂点、対称軸</li>
+          <li>標準形（頂点式）：<span class="eq-blank">\(y=a(x-p)^2+q\)</span>　特徴：頂点、対称軸　※平方完成</li>
+          <li>因数分解形（両点式）：<span class="eq-blank">\(y=a(x-x_1)(x-x_2)\)</span>　特徴：\(x\) 軸との共有点</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、二次関数のグラフ</h2>
+
+      <div class="subsection">
+        <h3>1. 平行移動</h3>
+        <p>\(y=f(x)\) を \(x\) 軸方向に \(p\)，\(y\) 軸方向に \(q\) だけ平行移動するとき，点 \((a,b)\) は \((a',b')\) に移る。</p>
+        <div class="eq-area">
+          \[
+          a'=a+p,\qquad b'=b+q
+          \]
+          \[
+          b-q=f(a-p)
+          \]
+        </div>
+        <p>したがって，移動後の式は</p>
+        <div class="eq-area">
+          \[
+          y-q=f(x-p)
+          \]
+        </div>
+        <p><strong>例</strong> \(y=4(x+2)^2-4\) のグラフを \(x\) 軸方向に 2，\(y\) 軸方向に \(-4\) 平行移動した方程式を求める。</p>
+        <div class="teacher-only math-block">
+          \[
+          y+4=4\{(x-2)+2\}^2-4=4x^2-4
+          \]
+          よって
+          \[
+          y=4x^2-8
+          \]
+        </div>
+        <div class="student-only math-block">
+          <p>結果：</p>
+          <div class="answer-space"></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 対称移動</h3>
+        <ol>
+          <li>\(x\) 軸に関する対称移動：<span class="eq-blank">\(-y=f(x)\)</span></li>
+          <li>\(y\) 軸に関する対称移動：<span class="eq-blank">\(y=f(-x)\)</span></li>
+          <li>原点に関する対称移動：<span class="eq-blank">\(-y=f(-x)\)</span></li>
+        </ol>
+        <p><strong>例</strong> 直線 \(y=m\) に関する対称移動</p>
+        <ol>
+          <li>解き方 1：\(b'=2m-b\) を \(b=f(a)\) に代入する。</li>
+          <li>解き方 2：「頂点」と「\(x^2\) の係数」を調べる。</li>
+        </ol>
+      </div>
+
+      <div class="subsection">
+        <h3>3. 練習</h3>
+        <p><strong>問</strong> 二次関数 \(y=2x^2-4x+5\) のグラフをどのように平行移動すれば，二次関数 \(y=2x^2+8x+13\) のグラフになるか。</p>
+        <div class="teacher-only math-block">
+          \[
+          y=2x^2-4x+5=2(x-1)^2+3
+          \]
+          頂点は \((1,3)\)。
+          \[
+          y=2x^2+8x+13=2(x+2)^2+5
+          \]
+          頂点は \((-2,5)\)。
+          よって \(x\) 方向に \(-3\)，\(y\) 方向に \(2\)。
+        </div>
+        <div class="student-only math-block">
+          <p>答えと考え方：</p>
+          <div class="answer-space"></div>
+        </div>
+
+        <p><strong>問</strong> \(y=x^2-2x-1\) を次の直線に関して対称移動せよ。</p>
+        <ol>
+          <li>直線 \(x=-1\)</li>
+          <li>直線 \(y=2\)</li>
+        </ol>
+        <div class="teacher-only math-block">
+          \[
+          (1)\ y=(x+3)^2-2
+          \]
+          \[
+          (2)\ y=-(x-1)^2+6
+          \]
+        </div>
+        <div class="student-only math-block">
+          <p>(1)</p>
+          <div class="answer-space"></div>
+          <p>(2)</p>
+          <div class="answer-space"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、二次方程式</h2>
+
+      <div class="subsection">
+        <h3>1. 解法</h3>
+        <p>二次方程式 \(ax^2+bx+c=0\)（\(a,b,c\) は実数，\(a\neq0\)）の解法は次の 2 つ。</p>
+        <ol>
+          <li>因数分解：\(ax^2+bx+c=(px+q)(rx+s)\) のとき，解は <span class="eq-blank">\(x=-\dfrac{q}{p},\ -\dfrac{s}{r}\)</span></li>
+          <li>解の公式：</li>
+        </ol>
+        <div class="eq-area">
+          \[
+          x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+          \]
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 判別式</h3>
+        <div class="eq-area">
+          \[
+          D=b^2-4ac
+          \]
+        </div>
+        <ul>
+          <li>\(D=0\) のとき：実数の重解をもつ</li>
+          <li>\(D&gt;0\) のとき：異なる 2 つの実数解をもつ</li>
+          <li>\(D&lt;0\) のとき：実数解をもたない</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <h3>3. グラフと解の関係</h3>
+        <p>二次関数のグラフが \(x\) 軸から切り取る線分の長さ \(d\) は</p>
+        <div class="eq-area">
+          \[
+          d=\frac{\sqrt{D}}{|a|}
+          \]
+        </div>
+        <p>また，二次方程式 \(ax^2+bx+c=0\) の解を \(x_1,x_2\) とすると</p>
+        <div class="eq-area">
+          \[
+          x_1+x_2=-\frac{b}{a},\qquad x_1x_2=\frac{c}{a}
+          \]
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>4. 例</h3>
+        <p><strong>例</strong> 二次方程式 \(x^2+2x-k+3=0\) の異なる実数解の個数を調べる。ただし \(k\) は定数。</p>
+        <p class="note">ヒント：判別式 \(D=4(k-2)\)</p>
+        <p class="teacher-only">別解：\(f(x)=x^2+2x+3\) とおくと，\(f(x)\) と \(y=k\) のグラフの共有点の個数を考えてもよい。</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、二次不等式</h2>
+
+      <div class="subsection">
+        <h3>1. グラフから解く</h3>
+        <p>\(a&gt;0\) かつ \(D=b^2-4ac&gt;0\) のとき，二次方程式 \(ax^2+bx+c=0\) の異なる 2 つの実数解を \(\alpha,\beta\)（\(\alpha&lt;\beta\)）とする。</p>
+        <ul>
+          <li>\(ax^2+bx+c&gt;0\) の解は \(x&lt;\alpha,\ \beta&lt;x\)</li>
+          <li>\(ax^2+bx+c\ge0\) の解は <span class="eq-blank">\(x\le\alpha,\ \beta\le x\)</span></li>
+          <li>\(ax^2+bx+c&lt;0\) の解は \(\alpha&lt;x&lt;\beta\)</li>
+          <li>\(ax^2+bx+c\le0\) の解は <span class="eq-blank">\(\alpha\le x\le\beta\)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card page-break-before maxmin-section">
+      <h2>五、二次関数の最大最小</h2>
+
+      <div class="subsection">
+        <h3>1. グラフが動く</h3>
+        <p><strong>問</strong> \(0\le x\le2\) のとき，\(f(x)=x^2-2ax\) の最小値 \(m\) と最大値 \(M\) をそれぞれ求めよ。</p>
+        <p class="teacher-only">
+          \[
+          f(x)=(x-a)^2-a^2
+          \]
+          頂点は \((a,-a^2)\)。
+        </p>
+        <p>最小値 \(m\) について</p>
+        <div class="teacher-only math-block">
+          \[
+          \begin{aligned}
+          &(i)\ a&lt;0\ \text{のとき} && m=f(0)=0\\
+          &(ii)\ 0\le a&lt;2\ \text{のとき} && m=f(a)=-a^2\\
+          &(iii)\ 2\le a\ \text{のとき} && m=f(2)=4-4a
+          \end{aligned}
+          \]
+          \[
+          m=
+          \begin{cases}
+          0 & (a&lt;0)\\
+          -a^2 & (0\le a&lt;2)\\
+          4-4a & (2\le a)
+          \end{cases}
+          \]
+        </div>
+        <div class="student-only math-block">
+          <div class="answer-space"></div>
+        </div>
+
+        <p>最大値 \(M\) について</p>
+        <div class="teacher-only math-block">
+          \[
+          \begin{aligned}
+          &(i)\ a&lt;1\ \text{のとき} && M=f(2)=4-4a\\
+          &(ii)\ 1\le a\ \text{のとき} && M=f(0)=0
+          \end{aligned}
+          \]
+          \[
+          M=
+          \begin{cases}
+          4-4a & (a&lt;1)\\
+          0 & (1\le a)
+          \end{cases}
+          \]
+        </div>
+        <div class="student-only math-block">
+          <div class="answer-space"></div>
+        </div>
+      </div>
+
+      <div class="subsection page-break-before">
+        <h3>2. 区間が動く</h3>
+        <p><strong>問</strong> \(f(x)=x^2-2x\) について，\(a\le x\le a+2\) のとき，\(f(x)\) の最小値 \(m\) と最大値 \(M\) をそれぞれ求めよ。</p>
+        <p class="teacher-only">
+          \[
+          f(x)=(x-1)^2-1
+          \]
+          頂点は \((1,-1)\)。
+        </p>
+
+        <p>最小値 \(m\)</p>
+        <div class="teacher-only math-block">
+          \[
+          \begin{aligned}
+          &(i)\ a&lt;-1 && m=f(a+2)=(a+1)^2-1\\
+          &(ii)\ -1\le a&lt;1 && m=f(1)=-1\\
+          &(iii)\ 1\le a && m=f(a)=(a-1)^2-1
+          \end{aligned}
+          \]
+          \[
+          m=
+          \begin{cases}
+          a^2+2a & (a&lt;-1)\\
+          -1 & (-1\le a&lt;1)\\
+          a^2-2a & (1\le a)
+          \end{cases}
+          \]
+        </div>
+        <div class="student-only math-block">
+          <div class="answer-space"></div>
+        </div>
+
+        <p>最大値 \(M\)</p>
+        <div class="teacher-only math-block">
+          \[
+          \begin{aligned}
+          &(i)\ a\le0 && M=f(a)=(a-1)^2-1\\
+          &(ii)\ 0&lt;a && M=f(a+2)=(a+1)^2-1
+          \end{aligned}
+          \]
+          \[
+          M=
+          \begin{cases}
+          a^2-2a & (a\le0)\\
+          a^2+2a & (0&lt;a)
+          \end{cases}
+          \]
+        </div>
+        <div class="student-only math-block">
+          <div class="answer-space"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

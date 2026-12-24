@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜ベクトル</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <!-- 印刷時のモード切替表示 -->
+  <style>
+    @media print {
+      body:not(.teacher-mode) .teacher-only { display: none !important; visibility: hidden !important; }
+      body.teacher-mode .teacher-only { display: block !important; visibility: visible !important; }
+    }
+  </style>
+  <script id="default-student-on-load">
+  (function(){
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(function(k){ localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      localStorage.removeItem('teacher_auth');
+    }catch(e){}
+    window.addEventListener("DOMContentLoaded", function(){
+      document.body.classList.remove("teacher","teacher-mode","print-teacher");
+      document.body.classList.add("student");
+    });
+  })();
+  </script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{
+      background:var(--bg);
+      color:var(--ink);
+    }
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .page-header .summary{
+      display:none;
+    }
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{
+      margin:10px 0 6px;
+      font-size:1.05rem;
+    }
+    p{margin:0 0 8px;}
+    ol,ul{
+      margin:6px 0 10px 20px;
+      line-height:1.75;
+    }
+    .math-block{
+      margin:8px 0;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#f8fafc;
+      border:1px solid rgba(37,99,235,0.15);
+    }
+    .note{color:var(--muted);}
+    .answer-space{
+      margin:12px 0;
+      padding:12px;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      min-height:260px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    /* 空欄化スタイル（学生モードでは式を隠す） */
+    .eq-area{
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      padding:10px 12px;
+      margin:10px 0;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.28);
+    }
+    .eq-blank{
+      display:inline-block;
+      min-width:120px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 12px;
+      vertical-align:middle;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.22);
+    }
+    body:not(.teacher-mode) .eq-area,
+    body:not(.teacher-mode) .eq-blank{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{
+      color:transparent !important;
+    }
+    @media print{
+      body.print-student .eq-area,
+      body.print-student .eq-blank{
+        color:transparent !important;
+        user-select:none;
+        pointer-events:none;
+      }
+      body.print-teacher .eq-area,
+      body.print-teacher .eq-blank{
+        color:inherit !important;
+        user-select:auto;
+        pointer-events:auto;
+      }
+    }
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜ベクトル</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学</p>
+      <h1>ベクトル</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、ベクトルの基本</h2>
+
+      <div class="subsection">
+        <h3>1. ベクトルの定義</h3>
+        <ol>
+          <li>ベクトルの定義：「向き」と「大きさ」を合わせもつ量。位置に依存しない。</li>
+          <li>ベクトルの相等：ベクトル \(\vec a, \vec b\) の向きが同じで大きさが等しいとき、\(\vec a = \vec b\) と表す。</li>
+          <li>単位ベクトル：大きさが 1 のベクトル。</li>
+          <li>逆ベクトル：大きさが等しく向きが反対のベクトル。 \(\vec a\) の逆ベクトルを \(-\vec a\) と表す。</li>
+        </ol>
+      </div>
+
+      <div class="subsection">
+        <h3>2. ベクトルの和、差、実数倍</h3>
+        <ol>
+          <li>ベクトルの和： \(\overrightarrow{AX} + \overrightarrow{XP} = \overrightarrow{AP}\)</li>
+          <li>ベクトルの差： \(\overrightarrow{OB} - \overrightarrow{OA} = \overrightarrow{AB}\)</li>
+          <li>ベクトルの実数倍</li>
+        </ol>
+        <div class="math-block">
+          ベクトルの平行条件： \(\vec a \neq \vec 0\) のとき， \(\vec a \parallel \vec b \iff \vec b = k \vec a\) となる実数 \(k\) がある。
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>3. ベクトルの分解</h3>
+        <p class="note">平面ベクトル \(\vec a, \vec b \neq \vec 0\) で \(\vec a\) と \(\vec b\) が平行でないとき、平面上の任意ベクトル \(\vec p\) は</p>
+        <div class="math-block">\(\vec p = k \vec a + l \vec b \quad (k, l \text{ は実数})\)</div>
+        <p class="note">で表せる。</p>
+      </div>
+
+      <div class="subsection">
+        <h3>4. ベクトルの成分</h3>
+        <ol>
+          <li>\(\vec a = (x, y)\) のとき，\(|\vec a| =\) <span class="eq-blank">\(\sqrt{x^{2} + y^{2}}\)</span></li>
+          <li>点 \(A(x_{1}, y_{1})\), \(B(x_{2}, y_{2})\) のとき，\(\overrightarrow{AB} = (x_{2} - x_{1},\, y_{2} - y_{1})\)，\(|\overrightarrow{AB}| =\) <span class="eq-blank">\(\sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}\)</span></li>
+        </ol>
+      </div>
+
+      <div class="subsection">
+        <h3>5. 平行条件（成分）</h3>
+        <p>\(\vec a = (x_{1}, y_{1}), \ \vec b = (x_{2}, y_{2}) \)（\(\vec a \neq \vec 0\)）のとき，</p>
+        <div class="math-block">
+          \(\vec a \parallel \vec b \iff (x_{2}, y_{2}) = k (x_{1}, y_{1}) \ (k \in \mathbb{R}) \iff\) <span class="eq-blank">\(x_{1} y_{2} - x_{2} y_{1} = 0\)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、ベクトルの内積</h2>
+
+      <div class="subsection">
+        <h3>1. 定義と基本式</h3>
+        <p> \(\vec a \neq \vec 0, \ \vec b \neq \vec 0\) のとき，なす角を \(\theta\) とすると</p>
+        <div class="math-block eq-area">\(\vec a \cdot \vec b = |\vec a|\,|\vec b| \cos \theta\)</div>
+        <p>成分を用いると，\(\vec a = (x_{1}, y_{1}), \ \vec b = (x_{2}, y_{2})\) のとき</p>
+        <div class="math-block eq-area">\(\vec a \cdot \vec b = x_{1} x_{2} + y_{1} y_{2}\)</div>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 練習</h3>
+        <ol>
+          <li>\(\vec a = (\sqrt{3}, 1), \ \vec b = (-1, -\sqrt{3})\) の内積と，なす角 \(\theta\) を求めよ。</li>
+          <li>\(\theta = 135^{\circ}, \ |\vec a| = \sqrt{6}, \ \vec b = (-1, \sqrt{2})\) のとき，\(\vec a \cdot \vec b\) を求めよ。</li>
+        </ol>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          解答： (1) \(\vec a \cdot \vec b = -2\sqrt{3}, \ \theta = 150^{\circ}\) <br>
+          (2) \(\vec a \cdot \vec b = -3\)
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>3. 内積の性質</h3>
+        <ol>
+          <li>\(\vec a \cdot \vec b = \vec b \cdot \vec a\)</li>
+          <li>\((\vec a + \vec b) \cdot \vec c = \vec a \cdot \vec c + \vec b \cdot \vec c\) ， \(\vec a \cdot (\vec b + \vec c) = \vec a \cdot \vec b + \vec a \cdot \vec c\)</li>
+          <li>\((k \vec a) \cdot \vec b = \vec a \cdot (k \vec b) = k (\vec a \cdot \vec b) \quad (k \in \mathbb{R})\)</li>
+          <li>\(\vec a \cdot \vec a = |\vec a|^{2}\)， \(|\vec a| = \sqrt{\vec a \cdot \vec a}\)</li>
+          <li>\(\vec a \neq \vec 0, \ \vec b \neq \vec 0\) のとき
+            <div class="math-block" style="margin:8px 0;">\(\displaystyle \cos \theta = \dfrac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|} = \dfrac{x_{1} x_{2} + y_{1} y_{2}}{\sqrt{x_{1}^{2}+y_{1}^{2}}\sqrt{x_{2}^{2}+y_{2}^{2}}}\)</div>
+            特に
+            <ul>
+              <li>\(\vec a \perp \vec b \iff \vec a \cdot \vec b =\) <span class="eq-blank">\(0\)</span></li>
+              <li>\(\vec a \parallel \vec b \iff \vec a \cdot \vec b =\) <span class="eq-blank">\(|\vec a|\,|\vec b|\) または \(-|\vec a|\,|\vec b|\)</span></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="subsection">
+        <h3>4. 追加演習</h3>
+        <p>\(|\vec a| = 5, \ |\vec b| = 3, \ |2\vec a - \vec b| = 9\) とする。</p>
+        <ol>
+          <li>\(\vec a, \vec b\) のなす角を \(\theta\) とするとき，\(\cos \theta\) を求めよ。</li>
+          <li>\(\vec a + \vec b\) と \(\vec a - t \vec b\) が垂直になるように，実数 \(t\) を求めよ。</li>
+        </ol>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          解答： (1) \(\cos \theta = \dfrac{7}{15}\) （\(\vec a \cdot \vec b = 7\)）<br>
+          (2) \(t = 2\)
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、三角形の面積</h2>
+      <p>△OAB において，\(\overrightarrow{OA} = \vec a = (x_{1}, y_{1}), \ \overrightarrow{OB} = \vec b = (x_{2}, y_{2})\) とする。 \(\angle BOA = \theta \ (0 < \theta < \pi)\) のとき，</p>
+      <div class="math-block">
+        \(S = \dfrac{1}{2} \sqrt{|\vec a|^{2} |\vec b|^{2} - (\vec a \cdot \vec b)^{2}} =\) <span class="eq-blank">\(\dfrac{1}{2} |x_{1} y_{2} - x_{2} y_{1}|\)</span>
+      </div>
+      <h3>例題</h3>
+      <ol>
+        <li>3 点 \(A(2, 1), \ B(-1, 0), \ C(0, 4)\) を頂点とする三角形の面積 \(S\) を求めよ。</li>
+        <li>3 点 \(O(0,0,0), \ A(-3, 1, -2), \ B(1, 0, 2)\) を頂点とする三角形の面積を求めよ。</li>
+        <li>平面上に 4 点 \(O, A, B, C\) がある。 \(\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = \vec 0, \ OA = 2, \ OB = 1, \ OC = \sqrt{2}\) のとき，△OAB の面積 \(S\) を求めよ。</li>
+      </ol>
+      <div class="answer-space student-only"></div>
+      <div class="teacher-only eq-area">
+        解答： (1) \(S = \dfrac{11}{2}\) <br>
+        (2) \(S = \dfrac{1}{2}\sqrt{21}\) <br>
+        (3) \(S = \dfrac{\sqrt{7}}{4}\)（\(\cos\angle AOB = -\dfrac{3}{4}\)）
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、位置ベクトル</h2>
+      <div class="subsection">
+        <h3>1. 定義</h3>
+        <p>平面上に定点 \(O\) をとると，点 \(P\) の位置はベクトル \(\overrightarrow{OP} = \vec p\) で表され，\(\vec p\) を原点 \(O\) を基準とする点 \(P\) の位置ベクトルという。</p>
+      </div>
+      <div class="subsection">
+        <h3>2. 分点の位置ベクトル</h3>
+        <p>2 点 \(A(\vec a), B(\vec b)\) を結ぶ線分 AB について，位置ベクトルは次のように表される。</p>
+        <ol>
+          <li>線分 AB を \(m:n\) に内分する点 \(P\) の位置ベクトル \(\vec p =\) <span class="eq-blank">\(\dfrac{n\vec a + m\vec b}{m + n}\)</span></li>
+          <li>線分 AB を \(m:n\) に外分する点 \(Q\) の位置ベクトル \(\vec q =\) <span class="eq-blank">\(\dfrac{-n\vec a + m\vec b}{m - n}\)</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>五、空間ベクトル</h2>
+      <div class="subsection">
+        <h3>1. 内積と成分</h3>
+        <p>\(\vec a = (x_{1}, y_{1}, z_{1}), \ \vec b = (x_{2}, y_{2}, z_{2})\) のとき</p>
+        <div class="math-block eq-area">\(\vec a \cdot \vec b = x_{1} x_{2} + y_{1} y_{2} + z_{1} z_{2}\)</div>
+      </div>
+      <div class="subsection">
+        <h3>2. 4 点が同一平面上にある条件</h3>
+        <p>一直線上にない 3 点 \(A, B, C\) が定める平面を \(\alpha\) とする。このとき，点 \(P\) が平面 \(\alpha\) 上にある \(\iff\) <span class="eq-blank">\(\overrightarrow{CP} = s \overrightarrow{CA} + t \overrightarrow{CB}\)</span> となる実数 \(s, t\) がある。</p>
+      </div>
+      <div class="subsection">
+        <h3>3. 平面上の点の表現（重心座標）</h3>
+        <p>一直線上にない 3 点 \(A(\vec a), B(\vec b), C(\vec c)\) の定める平面 ABC 上に点 \(P(\vec p)\) がある。</p>
+        <div class="math-block eq-area">\(\vec p = s \vec a + t \vec b + u \vec c, \quad s + t + u = 1 \) となる実数 \(s, t, u\) が存在する。</div>
+      </div>
+      <div class="subsection">
+        <h3>例題</h3>
+        <p>空間内に 3 点 \(A(1, 0, 0), \ B(0, 2, 0), \ C(0, 0, 3)\) がある。原点 \(O\) から三角形 ABC へおろした垂線の足を \(H\) とするとき，\(H\) の座標を求めなさい。</p>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          解答：平面 \(6x + 3y + 2z = 6\) より，垂線の足 \(H = \left(\dfrac{36}{49}, \dfrac{18}{49}, \dfrac{12}{49}\right)\)
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

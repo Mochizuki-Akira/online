@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜定積分</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <style>
+    @media print {
+      body:not(.teacher-mode) .teacher-only { display: none !important; visibility: hidden !important; }
+      body.teacher-mode .teacher-only { display: block !important; visibility: visible !important; }
+    }
+  </style>
+  <script id="default-student-on-load">
+  (function(){
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(function(k){ localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      localStorage.removeItem('teacher_auth');
+    }catch(e){}
+    window.addEventListener("DOMContentLoaded", function(){
+      document.body.classList.remove("teacher","teacher-mode","print-teacher");
+      document.body.classList.add("student");
+    });
+  })();
+  </script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{
+      background:var(--bg);
+      color:var(--ink);
+    }
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{
+      margin:10px 0 6px;
+      font-size:1.05rem;
+    }
+    p{margin:0 0 8px; line-height:1.85;}
+    ol,ul{
+      margin:6px 0 10px 20px;
+      line-height:1.85;
+    }
+    .math-block{
+      margin:8px 0;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#f8fafc;
+      border:1px solid rgba(37,99,235,0.15);
+    }
+    .answer-space{
+      margin:10px 0;
+      padding:12px;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      min-height:170px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .note{color:var(--muted);}
+    .eq-area{
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      padding:10px 12px;
+      margin:10px 0;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.28);
+    }
+    .eq-blank{
+      display:inline-block;
+      min-width:120px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 12px;
+      vertical-align:middle;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.22);
+    }
+    body:not(.teacher-mode) .eq-area,
+    body:not(.teacher-mode) .eq-blank{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{
+      color:transparent !important;
+    }
+    @media print{
+      body.print-student .eq-area,
+      body.print-student .eq-blank{
+        color:transparent !important;
+        user-select:none;
+        pointer-events:none;
+      }
+      body.print-teacher .eq-area,
+      body.print-teacher .eq-blank{
+        color:inherit !important;
+        user-select:auto;
+        pointer-events:auto;
+      }
+    }
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜定積分</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学｜第14章</p>
+      <h1>定積分</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、定積分</h2>
+      <p>原始関数 \(F'(x)=f(x)\) を用いると，定積分は次で計算できる。</p>
+      <div class="eq-area">\[
+        \int_a^b f(x)\,dx = \left[ F(x) \right]_a^b = F(b)-F(a)
+      \]</div>
+      <p><strong>例</strong> \(\int_0^2 (x^2+1)\,dx\) を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        \int_0^2 (x^2+1)\,dx = \left[\frac{x^3}{3}+x\right]_0^2 = \frac{14}{3}
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、定積分の性質</h2>
+      <ol>
+        <li>\(\int_a^b f(x)\,dx =\) <span class="eq-blank">\(-\int_b^a f(x)\,dx\)</span></li>
+        <li>\(\int_a^a f(x)\,dx =\) <span class="eq-blank">\(0\)</span></li>
+        <li>\(\int_a^b f(x)\,dx + \int_b^c f(x)\,dx =\) <span class="eq-blank">\(\int_a^c f(x)\,dx\)</span></li>
+      </ol>
+    </section>
+
+    <section class="section-card">
+      <h2>三、置換積分法</h2>
+      <div class="eq-area">\[
+        \int_a^b g(f(x))f'(x)\,dx = \int_{f(a)}^{f(b)} g(t)\,dt
+      \]</div>
+      <p><strong>例</strong> \(\int_0^1 2x(x^2+1)^3\,dx\)</p>
+      <div class="teacher-only math-block">
+        \[
+        t=x^2+1 \text{ とおくと } \int_0^1 2x(x^2+1)^3\,dx
+        =\int_1^2 t^3\,dt
+        =\frac{15}{4}
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、部分積分法</h2>
+      <div class="eq-area">\[
+        \int_a^b f(x)g'(x)\,dx = \left[ f(x)g(x) \right]_a^b - \int_a^b f'(x)g(x)\,dx
+      \]</div>
+      <p><strong>例</strong> \(\int_0^1 xe^x\,dx\)</p>
+      <div class="teacher-only math-block">
+        \[
+        \int_0^1 xe^x\,dx = \left[xe^x\right]_0^1 - \int_0^1 e^x\,dx = 1
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+    </section>
+
+    <section class="section-card">
+      <h2>五、奇関数・偶関数の積分</h2>
+      <ul>
+        <li>\(f(x)\) が奇関数なら <span class="eq-blank">\(\int_{-a}^{a} f(x)\,dx=0\)</span></li>
+        <li>\(f(x)\) が偶関数なら <span class="eq-blank">\(\int_{-a}^{a} f(x)\,dx=2\int_0^a f(x)\,dx\)</span></li>
+      </ul>
+      <p><strong>例</strong> \(\int_{-1}^{1}(x^3+x^2)\,dx\)</p>
+      <div class="teacher-only math-block">
+        \[
+        \int_{-1}^{1}x^3\,dx=0,\qquad \int_{-1}^{1}x^2\,dx=2\int_0^1 x^2\,dx=\frac{2}{3}
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+    </section>
+
+    <section class="section-card">
+      <h2>六、定積分で表す関数</h2>
+      <h3>1. 変数型</h3>
+      <p>\(F(x)=\int_a^x f(t)\,dt\) とおくと</p>
+      <div class="eq-area">\[
+        F'(x)=f(x)
+      \]</div>
+      <p><strong>例</strong> \(F(x)=\int_1^x (t^2+2t)\,dt\) の導関数を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        F'(x)=x^2+2x
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+      <h3>2. 定数型</h3>
+      <p>積分式を一度通常の式に直してから整理する。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>七、積分と面積</h2>
+      <p>曲線 \(y=f(x)\) と \(x\) 軸で囲まれる部分の面積は，符号に注意して計算する。</p>
+      <p><strong>例</strong> \(y=x-x^2\) と \(x\) 軸で囲まれる面積を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        S=\int_0^1 (x-x^2)\,dx=\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1=\frac{1}{6}
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+    </section>
+
+    <section class="section-card">
+      <h2>八、回転体の体積</h2>
+      <div class="eq-area">\[
+        V=\pi \int_a^b \{f(x)\}^2\,dx
+      \]</div>
+      <div class="eq-area">\[
+        V=\pi \int_c^d \{g(y)\}^2\,dy
+      \]</div>
+      <div class="eq-area">\[
+        V=\int_a^b 2\pi x f(x)\,dx
+      \]</div>
+      <p class="note">状況に応じて円板法と殻積法を使い分ける。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>九、曲線の長さ</h2>
+      <div class="eq-area">\[
+        L=\int_a^b \sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx
+      \]</div>
+      <div class="eq-area">\[
+        L=\int_\alpha^\beta \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt
+      \]</div>
+    </section>
+
+    <section class="section-card">
+      <h2>十、区分求積法</h2>
+      <p>和の極限を定積分に直して計算する。</p>
+      <div class="eq-area">\[
+        \lim_{n \to \infty}\sum_{k=1}^{n} f\left(a+\frac{b-a}{n}k\right)\frac{b-a}{n}
+        = \int_a^b f(x)\,dx
+      \]</div>
+      <p><strong>例</strong> \(\lim_{n \to \infty}\dfrac{1}{n}\sum_{k=1}^{n}\left(\dfrac{k}{n}\right)^2\)</p>
+      <div class="teacher-only math-block">
+        \[
+        \int_0^1 x^2\,dx = \frac{1}{3}
+        \]
+      </div>
+      <div class="student-only math-block"><div class="answer-space"></div></div>
+    </section>
+  </main>
+</body>
+</html>

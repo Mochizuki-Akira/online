@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜複素数</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{background:var(--bg);color:var(--ink);}
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .page-header .summary{display:none;}
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h3{
+      margin:8px 0 6px;
+      font-size:1.05rem;
+    }
+    p{margin:0 0 8px;line-height:1.8;}
+    ol{
+      margin:6px 0 10px 22px;
+      line-height:1.9;
+    }
+    .insert-note{
+      margin:8px 0 10px;
+      padding:10px 12px;
+      border:1px solid rgba(15,23,42,0.35);
+      border-radius:6px;
+      background:#fff;
+    }
+    .figure-placeholder{
+      margin:10px 0;
+      border:1px dashed rgba(15,23,42,0.28);
+      border-radius:10px;
+      padding:12px;
+      background:#fff;
+      color:var(--muted);
+      text-align:center;
+      font-size:0.95rem;
+    }
+    .figure-wrap{
+      margin:10px 0 12px;
+      padding:10px;
+      border:1px solid rgba(15,23,42,0.12);
+      border-radius:10px;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+    }
+    .figure-wrap img{
+      width:min(100%, 430px);
+      height:auto;
+      display:block;
+    }
+    .math-line{
+      margin:8px 0;
+      text-align:center;
+      font-size:1.03rem;
+    }
+    .answer-space{
+      margin:8px 0;
+      padding:10px;
+      border:1px dashed var(--border);
+      border-radius:10px;
+      min-height:220px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .eq-area{
+      margin:8px 0;
+      padding:10px 12px;
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.2);
+    }
+    .eq-area p{margin:4px 0;}
+    .muted{color:var(--muted);}
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜複素数</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学｜第6章</p>
+      <h1>複素数</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、複素数</h2>
+
+      <div class="subsection">
+        <h3>1. 定義</h3>
+        <p>
+          \(a,b\) を実数とし、\(i\) を虚数単位とするとき、
+          \(a+bi\) の形で表される数を複素数という。
+        </p>
+        <div class="insert-note">
+          2 乗して \(-1\) になる数、すなわち \(i^2=-1\) を満たす数を 1 つ定め、
+          この \(i\) を虚数単位という。また、四則演算は実数と同じようにできるとする。
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 複素数の相等</h3>
+        <p>\(a,b,c,d\) は実数とする。</p>
+        <p class="math-line">\[
+          a+bi=c+di \iff a=c\ \text{かつ}\ b=d
+        \]</p>
+        <p>とくに</p>
+        <p class="math-line">\[
+          a+bi=0 \iff a=0\ \text{かつ}\ b=0
+        \]</p>
+      </div>
+
+      <div class="subsection">
+        <h3>3. 複素数の演算</h3>
+        <p class="math-line">\[
+          (a+bi)+(c+di)=(a+c)+(b+d)i
+        \]</p>
+        <p class="math-line">\[
+          (a+bi)-(c+di)=(a-c)+(b-d)i
+        \]</p>
+        <p class="math-line">\[
+          (a+bi)(c+di)=(ac-bd)+(ad+bc)i
+        \]</p>
+        <p class="math-line">\[
+          \frac{a+bi}{c+di}
+          =\frac{ac+bd}{c^2+d^2}
+          +\frac{bc-ad}{c^2+d^2}i
+          \quad (c+di\ne0)
+        \]</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、共役複素数</h2>
+
+      <div class="subsection">
+        <h3>1. 定義</h3>
+        <p>
+          \(a,b\) を実数、\(i\) を虚数単位とする。複素数 \(\alpha=a+bi\) に対して、
+          複素数 \(a-bi\)（すなわち虚部の符号を反転させたもの）を
+          共役複素数といい、\(\overline{\alpha}\) で表す。
+          \(\alpha\) と \(\overline{\alpha}\) を互いに共役複素数という。
+        </p>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 性質</h3>
+        <p>
+          ① 複素数 \(\alpha=a+bi\) と、その共役複素数
+          \(\overline{\alpha}=a-bi\) に対して、次が成り立つ。
+        </p>
+        <p class="math-line">\[
+          \overline{\overline{\alpha}}=\alpha
+        \]</p>
+        <p class="math-line">\[
+          \alpha+\overline{\alpha}=2a
+        \]</p>
+        <p class="math-line">\[
+          \alpha-\overline{\alpha}=2bi
+        \]</p>
+
+        <p>
+          ② さらに、\(\beta\) を複素数とすると次が成り立つ。
+        </p>
+        <p class="math-line">\[
+          \overline{\alpha\pm\beta}=\overline{\alpha}\pm\overline{\beta}
+        \]</p>
+        <p class="math-line">\[
+          \overline{\alpha\cdot\beta}=\overline{\alpha}\cdot\overline{\beta}
+        \]</p>
+        <p class="math-line">\[
+          \overline{\left(\frac{\alpha}{\beta}\right)}=
+          \frac{\overline{\alpha}}{\overline{\beta}}
+          \quad (\beta\ne0)
+        \]</p>
+        <p class="math-line">\[
+          \overline{k\alpha}=k\overline{\alpha}
+          \quad (k\in\mathbb{R})
+        \]</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、複素数平面</h2>
+
+      <div class="subsection">
+        <h3>1. 定義</h3>
+        <p>
+          複素数 \(\alpha=a+bi\) を、座標平面上の点 \(A(a,b)\) で表すとき、
+          この平面を <strong>複素数平面</strong> という。
+        </p>
+        <p>
+          複素数平面上では、横軸を実軸、縦軸を虚軸という。
+        </p>
+        <p>
+          複素数平面で複素数 \(\alpha=a+bi\) を表す点を \(A(a,b)\) と書く。
+        </p>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 複素数の和と差</h3>
+        <p>
+          複素数平面では、複素数を点として見ると、和と差の意味が図形的に理解できる。
+        </p>
+        <p>
+          \(\alpha,\beta\) をそれぞれ点 \(A,B\) に対応させるとき、
+          \(\alpha+\beta\) は、\(O,A,B\) でつくる平行四辺形の対角線の終点として表せる。
+          つまり「横方向（実部）と縦方向（虚部）を足した位置」に移ると考えればよい。
+        </p>
+        <p>
+          \(\alpha-\beta\) は、\(\beta\) を逆向きにしたものを \(\alpha\) に足す操作で、
+          図では「点 \(B\) から点 \(A\) へ向かうずれ」に対応する。
+        </p>
+        <p>
+          したがって、座標で見れば
+          \(\alpha=a+bi,\ \beta=c+di\) に対して
+          \[
+            \alpha+\beta=(a+c)+(b+d)i,\qquad
+            \alpha-\beta=(a-c)+(b-d)i
+          \]
+          となる。
+        </p>
+      </div>
+
+      <div class="subsection">
+        <h3>3. 複素数の絶対値と 2 点間の距離</h3>
+        <p>
+          点 \(\alpha\) と原点 \(O\) の距離を、複素数 \(\alpha\) の絶対値といい、
+          \(|\alpha|\) で表す。
+        </p>
+        <p>・\(\alpha=a+bi\) とすると、次が成り立つ。</p>
+        <p class="math-line">\[
+          |\alpha|=|a+bi|=\sqrt{a^2+b^2}
+        \]</p>
+        <p class="math-line">\[
+          |\alpha|=|-\alpha|=|\overline{\alpha}|
+        \]</p>
+        <p class="math-line">\[
+          |\alpha|^2=\alpha\cdot\overline{\alpha}=a^2+b^2 \quad （重要）
+        \]</p>
+        <p class="math-line">\[
+          |\alpha\beta|=|\alpha||\beta|
+        \]</p>
+        <p>
+          2 点 \(\alpha,\beta\) 間の距離は \(|\beta-\alpha|\) である。
+        </p>
+        <p>
+          〈例〉\(|z-2i|=|1+2iz|\) のとき、\(|z|\) の値を求めなさい。
+        </p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>両辺を 2 乗し、\(|w|^2=w\overline{w}\) を用いると、</p>
+          <p class="math-line">\[
+            (z-2i)(\overline{z}+2i)=(1+2iz)(1-2i\overline{z})
+          \]</p>
+          <p>展開して、</p>
+          <p class="math-line">\[
+            z\overline{z}+2i(z-\overline{z})+4
+            =1+2i(z-\overline{z})+4z\overline{z}
+          \]</p>
+          <p>両辺の共通項を消去すると、</p>
+          <p class="math-line">\[
+            3z\overline{z}=3
+            \quad\Longrightarrow\quad |z|^2=1
+          \]</p>
+          <p>\(|z|\geqq 0\) より、\(\boxed{|z|=1}\)。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、複素数の極形式</h2>
+
+      <div class="subsection">
+        <h3>1. 定義</h3>
+        <p>
+          \(z=a+bi\) とする点を \(P\) とする。
+          上図のように、\(OP=r\)、半直線 \(OP\) を動径とし、
+          動径の表す角を \(\theta\) とする。
+        </p>
+        <div class="figure-wrap">
+          <img src="./assets/polar-form.svg" alt="複素数の極形式を示す複素数平面の図" />
+        </div>
+        <p class="math-line">\[
+          a=r\cos\theta,\qquad b=r\sin\theta
+        \]</p>
+        <p>よって、</p>
+        <p class="math-line">\[
+          z=r(\cos\theta+i\sin\theta)
+        \]</p>
+        <p>
+          と表すことができる。このような表し方を、複素数 \(z\) の
+          <strong>極形式</strong> という。 \(\,(r=|z|)\)
+        </p>
+        <p>
+          また、\(\theta\) を \(z\) の偏角といい、
+          「\(\theta=\arg z\)」で表す。
+        </p>
+      </div>
+
+      <div class="subsection">
+        <h3>2. 複素数の乗法と除法</h3>
+        <p>
+          複素数平面上で、2 つの複素数 \(z_1,z_2\) を表す点をそれぞれ
+          \(P_1,P_2\) とし、
+        </p>
+        <p class="math-line">\[
+          z_1=r_1(\cos\theta_1+i\sin\theta_1),\quad
+          z_2=r_2(\cos\theta_2+i\sin\theta_2)
+        \]</p>
+        <p>「積の極形式」</p>
+        <p class="math-line">\[
+          z_1z_2=r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr)
+        \]</p>
+        <p class="math-line">\[
+          |z_1z_2|=r_1r_2
+        \]</p>
+        <p class="math-line">\[
+          \arg(z_1z_2)=\arg z_1+\arg z_2
+        \]</p>
+        <p>
+          したがって、点 \(P(z_1z_2)\) は点 \(P_1\) を原点からの距離を
+          \(r_2\) 倍し、原点を中心に \(\theta_2\) だけ回転移動させた点となる。
+        </p>
+        <p>
+          〈例〉複素数 \(\alpha,\beta\) が
+          \(|\alpha|=|\beta|=|\alpha-\beta|=1\) を満たすとき、
+          \(|2\beta-\alpha|,\left(\dfrac{\beta}{\alpha}\right)^3\) の値を求めなさい。
+        </p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>
+            \(|\alpha|=|\beta|=|\alpha-\beta|=1\) より、原点 \(O\)、点 \(A(\alpha)\)、点 \(B(\beta)\)
+            は一辺 1 の正三角形をつくる。
+          </p>
+          <p>
+            ここで \(|\alpha|=1\) より \(\alpha\neq0\) だから，\(\dfrac{\beta}{\alpha}\) を考えることができる。
+            また複素数の商は「絶対値は割り算，偏角は引き算」なので，
+            \[
+              \left|\frac{\beta}{\alpha}\right|=\frac{|\beta|}{|\alpha|}=1
+            \]
+            である。
+          </p>
+          <p>
+            さらに，\(\triangle OAB\) は正三角形だから
+            \[
+              \angle AOB=\pm\frac{\pi}{3}
+            \]
+            である。したがって
+            \[
+              \arg\frac{\beta}{\alpha}=\arg\beta-\arg\alpha=\pm\frac{\pi}{3}
+            \]
+            となる。よって \(\dfrac{\beta}{\alpha}\) は絶対値 \(1\)、偏角 \(\pm\dfrac{\pi}{3}\) の複素数であるから、
+            \[
+              \frac{\beta}{\alpha}
+              =\cos\frac{\pi}{3}\pm i\sin\frac{\pi}{3}
+            \]
+            と表せる。したがって極形式の性質より
+            \[
+              \left(\frac{\beta}{\alpha}\right)^3
+              =\cos\pi+i\sin\pi=-1
+            \]
+            である。
+          </p>
+          <p>
+            また
+            \[
+              \beta=\alpha\left(\cos\frac{\pi}{3}\pm i\sin\frac{\pi}{3}\right)
+            \]
+            と書けるから
+            \[
+              2\beta-\alpha
+              =\alpha\left\{2\left(\cos\frac{\pi}{3}\pm i\sin\frac{\pi}{3}\right)-1\right\}
+            \]
+            \[
+              =\alpha(\pm \sqrt3\,i)
+            \]
+            となる。ここで \(|\alpha|=1\) なので
+            \[
+              |2\beta-\alpha|=|\alpha|\,|\pm \sqrt3\,i|=\sqrt3
+            \]
+            である。
+          </p>
+          <p>したがって、\(\ |2\beta-\alpha|=\sqrt{3},\ \left(\dfrac{\beta}{\alpha}\right)^3=-1\)。</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>3. 原点以外の点を中心とする回転</h3>
+        <p class="math-line">\[
+          \gamma-\alpha=(\cos\theta+i\sin\theta)(\beta-\alpha)
+        \]</p>
+        <p class="math-line">\[
+          \frac{\gamma-\alpha}{\beta-\alpha}=\cos\theta+i\sin\theta
+        \]</p>
+        <p>
+          〈例〉\(\alpha=2+i,\ \beta=3+2i\) とする。点 \(\beta\) を、
+          点 \(\alpha\) を中心として \(\dfrac{\pi}{3}\) だけ回転した点を表す
+          複素数 \(\gamma\) を求めよ。
+        </p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p class="math-line">\[
+            \gamma-\alpha=(\cos\tfrac{\pi}{3}+i\sin\tfrac{\pi}{3})(\beta-\alpha)
+          \]</p>
+          <p>\(\beta-\alpha=(3+2i)-(2+i)=1+i\) なので、</p>
+          <p class="math-line">\[
+            \gamma-(2+i)=\left(\frac12+\frac{\sqrt3}{2}i\right)(1+i)
+            =\frac{1-\sqrt3}{2}+\frac{1+\sqrt3}{2}i
+          \]</p>
+          <p class="math-line">\[
+            \gamma
+            =2+i+\frac{1-\sqrt3}{2}+\frac{1+\sqrt3}{2}i
+            =\frac{5-\sqrt3}{2}+\frac{3+\sqrt3}{2}i
+          \]</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>4. ド・モアブルの定理</h3>
+        <p class="math-line">\[
+          n\ \text{が整数のとき}\quad
+          (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta
+        \]</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>五、複素数と図形</h2>
+
+      <div class="subsection">
+        <p>〈例〉次の方程式を満たす点 \(z\) 全体は、どのような図形を表すか。</p>
+        <p class="math-line">\[
+          (1)\ \ |z+1|=|z-1-2i|
+        \]</p>
+        <p class="math-line">\[
+          (2)\ \ |z+3+i|=10
+        \]</p>
+        <p class="math-line">\[
+          (3)\ \ |z+1|=2|z-2|
+        \]</p>
+        <h3>解答</h3>
+        <div class="student-only">
+          <p><strong>(1)</strong></p>
+          <div class="answer-space"></div>
+          <p><strong>(2)</strong></p>
+          <div class="answer-space"></div>
+          <p><strong>(3)</strong></p>
+          <div class="answer-space"></div>
+        </div>
+        <div class="teacher-only eq-area">
+          <p>
+            <strong>(1)</strong>
+            \(|z+1|=|z-1-2i|\) は
+            点 \((-1,0)\) と \((1,2)\) から等距離の点の軌跡。
+            よって垂直二等分線であり、方程式は \(x+y-1=0\)。
+          </p>
+          <p>
+            <strong>(2)</strong>
+            \(|z+3+i|=10\) は中心 \((-3,-1)\)、半径 \(10\) の円。
+          </p>
+          <p>
+            <strong>(3)</strong>
+            \(|z+1|^2=4|z-2|^2\) より
+            \((z+1)(\overline{z}+1)=4(z-2)(\overline{z}-2)\)。
+            これを展開して整理すると
+            \(z\overline{z}-3z-3\overline{z}+5=0\)。
+            よって
+            \((z-3)(\overline{z}-3)=4\)、
+            すなわち \(|z-3|=2\)。
+            したがって中心 \((3,0)\)、半径 \(2\) の円。
+          </p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <p>
+          〈例〉点 \(z\) が原点を中心とする半径 2 の円周上を動くとき、
+          複素数 \(w=i(z+1)\) で表される点 \(w\) は、どのような図形を表すか。
+        </p>
+        <h3>解答</h3>
+        <div class="answer-space student-only"></div>
+        <div class="teacher-only eq-area">
+          <p>
+            点 \(z\) は原点を中心とする半径 \(2\) の円周上を動くので、
+            \(|z|=2\) が成り立つ。
+          </p>
+          <p>
+            <strong>解法 1</strong>
+            \(w=i(z+1)\) において、\(z+1\) は点 \(z\) を
+            実軸正方向に \(1\) だけ平行移動した複素数であり、
+            さらにそれに \(i\) をかけることは \(z+1\) を原点のまわりに
+            \(\dfrac{\pi}{2}\) だけ回転することを表す。
+            したがって、\(w\) は \(z+1\) を回転して得られる点である。
+          </p>
+          <p>
+            また
+            \[
+              w=iz+i
+            \]
+            だから、\(z\) の軌跡を \(1\) だけ平行移動すると中心 \((1,0)\)、半径 \(2\) の円になり、
+            それをさらに原点のまわりに \(\dfrac{\pi}{2}\) 回転すると
+            中心 \((0,1)\) の円になる。
+            よって、点 \(w\) の軌跡は中心 \(i\)、半径 \(2\) の円である。
+          </p>
+          <p>
+            <strong>解法 2</strong>
+            式だけで求めるには
+            \[
+              w-i=iz
+            \]
+            と変形する。
+            両辺の絶対値をとると
+          </p>
+          <p class="math-line">\[
+            |w-i|=|iz|=|i||z|=1\cdot 2=2
+          \]</p>
+          <p>
+            となる。これは、点 \(w\) が点 \(i\) からの距離 \(2\) を保ちながら動くことを表す。
+            したがって、点 \(w\) の軌跡は中心 \(i\)（座標では \((0,1)\)）、
+            半径 \(2\) の円である。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

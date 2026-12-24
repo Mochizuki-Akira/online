@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜極限</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{background:var(--bg);color:var(--ink);}
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .page-header .summary{display:none;}
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{margin:10px 0 6px;font-size:1.05rem;}
+    p{margin:0 0 8px;line-height:1.8;}
+    .math-block{margin:4px 0 8px;text-align:center;}
+    .problem-block{
+      text-align:left;
+      padding-left:12px;
+    }
+    .problem-block mjx-container[display="true"]{
+      text-align:left !important;
+      margin:0.35em 0 !important;
+    }
+    .insert-note{
+      margin:8px 0 10px;
+      padding:10px 12px;
+      border:1px solid rgba(15,23,42,0.25);
+      border-radius:10px;
+      background:#fff;
+    }
+    .insert-note .title{margin:0 0 6px;font-weight:800;color:#1d4ed8;}
+    .answer-space{
+      margin:6px 0 10px;
+      padding:10px;
+      border:1px dashed var(--border);
+      border-radius:10px;
+      min-height:140px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .answer-space.short{min-height:190px;}
+    .answer-space.medium{min-height:300px;}
+    .answer-space.long{min-height:560px;}
+    .answer-space.xlong{min-height:720px;}
+    .eq-area{
+      margin:6px 0 12px;
+      padding:10px 12px;
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.2);
+    }
+    .eq-area p{margin:4px 0;}
+    body:not(.teacher-mode) .eq-area{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{color:transparent !important;}
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+    }
+    @media print{
+      .answer-space{
+        break-inside:avoid;
+        page-break-inside:avoid;
+      }
+      h3:has(+ .answer-space){
+        break-after:avoid-page;
+        page-break-after:avoid;
+      }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜極限</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学</p>
+      <h1>極限</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、数列の極限</h2>
+
+      <h3>1. 無限数列・極限値・発散</h3>
+      <p>無限数列：項が無限に続く数列 \(a_1,a_2,a_3,\ldots,a_n,\ldots\)。</p>
+      <p>数列 \(\{a_n\}\) で \(n\to\infty\) のとき \(a_n\) が一定値 \(\alpha\) に近づくとき、\(\{a_n\}\) は \(\alpha\) に収束する。</p>
+      <div class="math-block">\[\lim_{n\to\infty}a_n=\alpha\]</div>
+      <p>収束しないとき \(\{a_n\}\) は発散する。正・負の無限大への発散は次で表す。</p>
+      <div class="math-block">\[\lim_{n\to\infty}a_n=\infty,\qquad \lim_{n\to\infty}a_n=-\infty\]</div>
+
+      <h3>2. 数列の極限の性質</h3>
+      <p>\(\lim_{n\to\infty}a_n=\alpha,\ \lim_{n\to\infty}b_n=\beta\) のとき：</p>
+      <div class="math-block">\[(i)\ \lim_{n\to\infty}ka_n=k\alpha\quad(k\text{ は定数})\]</div>
+      <div class="math-block">\[(ii)\ \lim_{n\to\infty}(a_n\pm b_n)=\alpha\pm\beta\]</div>
+      <div class="math-block">\[(iii)\ \lim_{n\to\infty}(a_nb_n)=\alpha\beta\]</div>
+      <div class="math-block">\[(iv)\ \lim_{n\to\infty}\frac{a_n}{b_n}=\frac{\alpha}{\beta}\quad(\beta\ne0)\]</div>
+
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{n\to\infty}\frac{2n+3}{n+1}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{n\to\infty}\frac{4n^2+7}{3n^2-1}\]</div>
+        <div class="math-block problem-block">\[(3)\ \lim_{n\to\infty}\frac{2n-5}{n^2+1}\]</div>
+        <div class="math-block problem-block">\[(4)\ \lim_{n\to\infty}(\sqrt{n+1}-\sqrt{n})\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only medium"></div>
+        <div class="teacher-only eq-area">
+        <p>(1) 分母分子を \(n\) で割る。</p>
+        <div class="math-block">\[\lim_{n\to\infty}\frac{2n+3}{n+1}
+          =\lim_{n\to\infty}\frac{2+\frac3n}{1+\frac1n}=2\]</div>
+        <p>(2) 分母分子を \(n^2\) で割る。</p>
+        <div class="math-block">\[\lim_{n\to\infty}\frac{4n^2+7}{3n^2-1}
+          =\lim_{n\to\infty}\frac{4+\frac7{n^2}}{3-\frac1{n^2}}=\frac43\]</div>
+        <p>(3) 分母の次数が高いので \(0\) に近づく。</p>
+        <div class="math-block">\[\lim_{n\to\infty}\frac{2n-5}{n^2+1}
+          =\lim_{n\to\infty}\frac{\frac2n-\frac5{n^2}}{1+\frac1{n^2}}=0\]</div>
+        <p>(4) 有理化する。</p>
+        <div class="math-block">\[\lim_{n\to\infty}(\sqrt{n+1}-\sqrt n)
+          =\lim_{n\to\infty}\frac1{\sqrt{n+1}+\sqrt n}=0\]</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、はさみうちの原理と \(\{r^n\}\)</h2>
+
+      <h3>1. はさみうちの原理</h3>
+      <p>\(\lim_{n\to\infty}a_n=\alpha,\ \lim_{n\to\infty}b_n=\beta\) とする。</p>
+      <div class="math-block">\[(i)\ \forall n,\ a_n\le b_n\Rightarrow\alpha\le\beta\]</div>
+      <div class="math-block">\[(ii)\ \forall n,\ a_n\le c_n\le b_n\ \text{かつ}\ \alpha=\beta\Rightarrow\lim_{n\to\infty}c_n=\alpha\]</div>
+
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{n\to\infty}\frac{1}{n}\sin(n\theta)\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{n\to\infty}\left(\frac{1}{n^2+1}+\frac{1}{n^2+2}+\cdots+\frac{1}{n^2+n}\right)\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only medium"></div>
+        <div class="teacher-only eq-area">
+        <p>(1) \(-1\le\sin(n\theta)\le1\) より</p>
+        <div class="math-block">\[-\frac1n\le\frac1n\sin(n\theta)\le\frac1n\]</div>
+        <div class="math-block">\[\lim_{n\to\infty}\left(-\frac1n\right)=0,\quad
+          \lim_{n\to\infty}\frac1n=0\]</div>
+        <p>したがって，はさみうちの原理より答えは \(0\)。</p>
+        <p>(2) 各項について \(n^2+1\le n^2+k\le n^2+n\) であるから</p>
+        <div class="math-block">\[\frac{n}{n^2+n}\le
+          \sum_{k=1}^{n}\frac1{n^2+k}\le\frac{n}{n^2+1}\]</div>
+        <div class="math-block">\[\lim_{n\to\infty}\frac{n}{n^2+n}=0,\quad
+          \lim_{n\to\infty}\frac{n}{n^2+1}=0\]</div>
+        <p>したがって，答えは \(0\)。</p>
+        </div>
+      </div>
+
+      <h3>2. 数列 \(\{r^n\}\) の極限</h3>
+      <div class="math-block">\[(i)\ r&gt;1\Rightarrow\lim_{n\to\infty}r^n=\infty\]</div>
+      <div class="math-block">\[(ii)\ r=1\Rightarrow\lim_{n\to\infty}r^n=1\]</div>
+      <div class="math-block">\[(iii)\ -1&lt;r&lt;1\Rightarrow\lim_{n\to\infty}r^n=0\]</div>
+      <div class="math-block">\[(iv)\ r\le-1\Rightarrow\{r^n\}\text{ は振動し，極限は存在しない}\]</div>
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{n\to\infty}\frac{4^n-5^n}{3^n+5^n}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{n\to\infty}\frac{4^n-(-5)^n}{3^n+(-5)^n}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only short"></div>
+        <div class="teacher-only eq-area">
+        <p>(1) 分母分子を \(5^n\) で割る。</p>
+        <div class="math-block">\[\lim_{n\to\infty}\frac{4^n-5^n}{3^n+5^n}
+          =\lim_{n\to\infty}\frac{\left(\frac45\right)^n-1}{\left(\frac35\right)^n+1}
+          =-1\]</div>
+        <p>(2) 分母分子を \((-5)^n\) で割る。</p>
+        <div class="math-block">\[\lim_{n\to\infty}\frac{4^n-(-5)^n}{3^n+(-5)^n}
+          =\lim_{n\to\infty}\frac{\left(-\frac45\right)^n-1}{\left(-\frac35\right)^n+1}
+          =-1\]</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、無限級数と無限等比級数</h2>
+
+      <h3>1. 無限級数</h3>
+      <p>無限数列 \(a_1,a_2,a_3,\ldots,a_n,\ldots\) の各項を順に加えた式</p>
+      <div class="math-block">\[a_1+a_2+a_3+\cdots+a_n+\cdots=\sum_{n=1}^{\infty}a_n\]</div>
+      <p>部分和 \(S_n\) を用いて</p>
+      <div class="math-block">\[S=\sum_{n=1}^{\infty}a_n=\lim_{n\to\infty}S_n\]</div>
+
+      <h3>2. 無限等比級数</h3>
+      <div class="math-block">\[\sum_{n=1}^{\infty}ar^{n-1}=a+ar+ar^2+ar^3+\cdots\]</div>
+      <p>収束・発散：</p>
+      <p>(i) \(a\ne0\) のとき，\(|r|&lt;1\) なら収束し \(\dfrac{a}{1-r}\)，\(|r|\ge1\) なら発散。</p>
+      <p>(ii) \(a=0\) のとき，収束し和は \(0\)。</p>
+
+      <div class="practice-block">
+        <p>&lt;例&gt;【例題 9】 次の無限等比級数の収束・発散を調べ，収束するものは和を求めよ。</p>
+        <div class="math-block problem-block">\[(1)\ 1+\frac13+\frac19+\frac1{27}+\cdots\]</div>
+        <div class="math-block problem-block">\[(2)\ 64-32+16-8+\cdots\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only short"></div>
+        <div class="teacher-only eq-area">
+        <p>(1) 初項 \(a=1\)，公比 \(r=\dfrac13\)。\(|r|&lt;1\) なので収束する。</p>
+        <div class="math-block">\[S=\frac{a}{1-r}=\frac{1}{1-\frac13}=\frac32\]</div>
+        <p>(2) 初項 \(a=64\)，公比 \(r=-\dfrac12\)。\(|r|&lt;1\) なので収束する。</p>
+        <div class="math-block">\[S=\frac{64}{1-\left(-\frac12\right)}=\frac{64}{\frac32}=\frac{128}{3}\]</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、関数の極限</h2>
+
+      <h3>1. 関数の極限</h3>
+      <p>関数 \(f(x)\) で，\(x\) が \(a\) に限りなく近づくとき \(f(x)\) が \(\alpha\) に近づくなら，\(\alpha\) を \(x\to a\) のときの極限という。</p>
+      <div class="math-block">\[\lim_{x\to a}f(x)=\alpha\]</div>
+
+      <h3>2. 関数の極限の性質</h3>
+      <p>\(\lim_{x\to a}f(x)=\alpha,\ \lim_{x\to a}g(x)=\beta\) のとき：</p>
+      <div class="math-block">\[(i)\ \lim_{x\to a}kf(x)=k\alpha\quad(k\text{ は定数})\]</div>
+      <div class="math-block">\[(ii)\ \lim_{x\to a}\{f(x)\pm g(x)\}=\alpha\pm\beta\]</div>
+      <div class="math-block">\[(iii)\ \lim_{x\to a}\{f(x)g(x)\}=\alpha\beta\]</div>
+      <div class="math-block">\[(iv)\ \lim_{x\to a}\frac{f(x)}{g(x)}=\frac{\alpha}{\beta}\quad(\beta\ne0)\]</div>
+
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{x\to1}\frac{x^2-x+2}{3x-1}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{x\to1}\frac{2x+1}{x^2-x+1}\]</div>
+        <div class="math-block problem-block">\[(3)\ \lim_{x\to\infty}(\sqrt{x^2-x}-x)\]</div>
+        <div class="math-block problem-block">\[(4)\ \lim_{x\to-\infty}(\sqrt{x^2+3x}+x)\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only medium"></div>
+        <div class="teacher-only eq-area">
+          <p>代入できるものは直接代入し，無限大では最高次でくくる。</p>
+          <div class="math-block">\[(1)\ \frac{1^2-1+2}{3\cdot1-1}=1,\qquad
+            (2)\ \frac{2\cdot1+1}{1^2-1+1}=3\]</div>
+          <div class="math-block">\[(3)\ \sqrt{x^2-x}-x
+            =\frac{-x}{\sqrt{x^2-x}+x}
+            =\frac{-1}{\sqrt{1-\frac1x}+1}\to-\frac12\]</div>
+          <div class="math-block">\[(4)\ \sqrt{x^2+3x}+x
+            =\frac{3x}{\sqrt{x^2+3x}-x}
+            =\frac{3}{-\sqrt{1+\frac3x}-1}\to-\frac32\]</div>
+        </div>
+      </div>
+
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{x\to-1}\frac{x^2-x-2}{x+1}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{x\to1}\frac{2x^2-5x+3}{x^2+2x-3}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only short"></div>
+        <div class="teacher-only eq-area">
+          <p>因数分解して約分する。</p>
+          <div class="math-block">\[(1)\ \lim_{x\to-1}\frac{x^2-x-2}{x+1}
+            =\lim_{x\to-1}(x-2)=-3\]</div>
+          <div class="math-block">\[(2)\ \lim_{x\to1}\frac{2x^2-5x+3}{x^2+2x-3}
+            =\lim_{x\to1}\frac{(2x-3)(x-1)}{(x+3)(x-1)}
+            =-\frac14\]</div>
+        </div>
+      </div>
+
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{x\to0}\frac{1-\sqrt{1-x}}{x}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{x\to-1}\frac{\sqrt{x+5}-2}{x+1}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only short"></div>
+        <div class="teacher-only eq-area">
+          <p>根号を含む式は有理化する。</p>
+          <div class="math-block">\[(1)\ \lim_{x\to0}\frac{1-\sqrt{1-x}}{x}
+            =\lim_{x\to0}\frac1{1+\sqrt{1-x}}=\frac12\]</div>
+          <div class="math-block">\[(2)\ \lim_{x\to-1}\frac{\sqrt{x+5}-2}{x+1}
+            =\lim_{x\to-1}\frac1{\sqrt{x+5}+2}=\frac14\]</div>
+        </div>
+      </div>
+
+      <div class="practice-block">
+        <h3>3. ロピタルの定理</h3>
+        <div class="insert-note">
+          <p class="title">条件</p>
+          <p>\(\lim_{x\to a}f(x),\ \lim_{x\to a}g(x)\) が \(0\) または \(\pm\infty\) で不定形 \(0/0\) または \(\infty/\infty\) のとき、</p>
+          <div class="math-block">\[\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\]</div>
+          <p>右辺極限が存在するとき左辺も同値。</p>
+        </div>
+        <p>&lt;例&gt; \(\lim_{x\to3}\frac{ax+1+b}{x-3}=2\) を満たす定数 \(a,b\) を求めよ。</p>
+        <h3>解答</h3>
+        <div class="answer-space student-only short"></div>
+        <div class="teacher-only eq-area">
+          <p>有限値をもつには，分子も \(x=3\) で \(0\) になる必要がある。</p>
+          <div class="math-block">\[3a+1+b=0\]</div>
+          <p>そのうえでロピタルの定理より</p>
+          <div class="math-block">\[\lim_{x\to3}\frac{ax+1+b}{x-3}
+            =\lim_{x\to3}\frac{a}{1}=a=2\]</div>
+          <div class="math-block">\[a=2,\qquad b=-7\]</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>五、三角関数・\(e\)・左/右極限</h2>
+
+      <h3>1. 三角関数の極限</h3>
+      <div class="math-block">\[\lim_{x\to0}\frac{\sin x}{x}=1\]</div>
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{x\to0}\frac{\sin3x}{x}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{x\to0}\frac{\sin3x}{\sin2x}\]</div>
+        <div class="math-block problem-block">\[(3)\ \lim_{x\to0}\frac{1-\cos x}{x^2}\]</div>
+        <div class="math-block problem-block">\[(4)\ \lim_{x\to\pi}\frac{x-\pi}{\sin x}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only medium"></div>
+        <div class="teacher-only eq-area">
+          <div class="math-block">\[(1)\ \lim_{x\to0}\frac{\sin3x}{x}
+            =3\lim_{x\to0}\frac{\sin3x}{3x}=3\]</div>
+          <div class="math-block">\[(2)\ \lim_{x\to0}\frac{\sin3x}{\sin2x}
+            =\lim_{x\to0}\frac{\sin3x}{3x}\cdot\frac{2x}{\sin2x}\cdot\frac32
+            =\frac32\]</div>
+          <div class="math-block">\[(3)\ \lim_{x\to0}\frac{1-\cos x}{x^2}
+            =\lim_{x\to0}\frac{(1-\cos x)(1+\cos x)}{x^2(1+\cos x)}
+            =\frac12\]</div>
+          <div class="math-block">\[(4)\ x-\pi=t\ \text{とおくと}\ \sin x=\sin(\pi+t)=-\sin t\]</div>
+          <div class="math-block">\[\lim_{x\to\pi}\frac{x-\pi}{\sin x}
+            =\lim_{t\to0}\frac{t}{-\sin t}=-1\]</div>
+        </div>
+      </div>
+
+      <h3>2. 自然対数の底 \(e\)</h3>
+      <div class="math-block">\[\lim_{x\to0}(1+x)^{1/x}=e,\qquad \lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e\]</div>
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{x\to0}(1-3x)^{1/x}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{x\to\infty}\left(1+\frac{1}{4x}\right)^x\]</div>
+        <div class="math-block problem-block">\[(3)\ \lim_{x\to\infty}\left(x\log\frac{x-2}{x}\right)\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only medium"></div>
+        <div class="teacher-only eq-area">
+          <div class="math-block">\[(1)\ \lim_{x\to0}(1-3x)^{1/x}
+            =\left\{\lim_{x\to0}(1-3x)^{-1/(3x)}\right\}^{-3}=e^{-3}\]</div>
+          <div class="math-block">\[(2)\ \lim_{x\to\infty}\left(1+\frac1{4x}\right)^x
+            =\left\{\lim_{x\to\infty}\left(1+\frac1{4x}\right)^{4x}\right\}^{1/4}
+            =e^{1/4}\]</div>
+          <div class="math-block">\[(3)\ \lim_{x\to\infty}x\log\frac{x-2}{x}
+            =\lim_{x\to\infty}\log\left(1-\frac2x\right)^x
+            =\log e^{-2}=-2\]</div>
+        </div>
+      </div>
+
+      <h3>3. 左・右側極限</h3>
+      <div class="practice-block">
+        <p>&lt;例&gt;</p>
+        <div class="math-block problem-block">\[(1)\ \lim_{x\to1^-}\frac{-x^2-1}{x-1}\]</div>
+        <div class="math-block problem-block">\[(2)\ \lim_{x\to0^+}\frac{x^2+2x}{x}\]</div>
+        <div class="math-block problem-block">\[(3)\ \lim_{x\to0^-}\frac{x^2+2x}{x}\]</div>
+        <h3>解答</h3>
+        <div class="answer-space student-only short"></div>
+        <div class="teacher-only eq-area">
+          <div class="math-block">\[(1)\ x\to1^- \text{ のとき }\ -x^2-1\to-2,\ x-1\to0^- \text{ より }\ \infty\]</div>
+          <div class="math-block">\[(2)\ \lim_{x\to0^+}\frac{x^2+2x}{x}
+            =\lim_{x\to0^+}(x+2)=2\]</div>
+          <div class="math-block">\[(3)\ \lim_{x\to0^-}\frac{x^2+2x}{x}
+            =\lim_{x\to0^-}(x+2)=2\]</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

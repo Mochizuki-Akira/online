@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理系数学｜微分</title>
+  <link rel="stylesheet" href="../../math.css" />
+  <script defer src="../../../common/script.js?v=preview1"></script>
+  <style>
+    @media print {
+      body:not(.teacher-mode) .teacher-only { display: none !important; visibility: hidden !important; }
+      body.teacher-mode .teacher-only { display: block !important; visibility: visible !important; }
+    }
+  </style>
+  <script id="default-student-on-load">
+  (function(){
+    try{
+      var keys=['teacherMode','teacher.enabled','view-role','role','teacher_mode','ink:role'];
+      keys.forEach(function(k){ localStorage.removeItem(k); sessionStorage.removeItem(k); });
+      localStorage.removeItem('teacher_auth');
+    }catch(e){}
+    window.addEventListener("DOMContentLoaded", function(){
+      document.body.classList.remove("teacher","teacher-mode","print-teacher");
+      document.body.classList.add("student");
+    });
+  })();
+  </script>
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --border:rgba(15,23,42,0.08);
+      --ink:#0f172a;
+      --muted:#475569;
+    }
+    body{
+      background:var(--bg);
+      color:var(--ink);
+    }
+    main.content{
+      max-width:960px;
+      margin:0 auto;
+      padding:28px 18px 72px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .page-header{
+      background:linear-gradient(135deg,#e0e7ff,#dbeafe);
+      border:1px solid rgba(37,99,235,0.15);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 12px 28px rgba(37,99,235,0.12);
+    }
+    .page-header .eyebrow{
+      margin:0;
+      font-weight:800;
+      color:#1d4ed8;
+      letter-spacing:0.02em;
+      font-size:0.95rem;
+    }
+    .page-header h1{
+      margin:6px 0 4px;
+      font-size:1.6rem;
+      letter-spacing:0.02em;
+    }
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 16px 14px;
+      box-shadow:0 12px 30px rgba(15,23,42,0.06);
+    }
+    h2{
+      margin:4px 0 8px;
+      font-size:1.2rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h2::before{
+      content:'';
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border-radius:4px;
+      background:linear-gradient(135deg,#2563eb,#22d3ee);
+      box-shadow:0 6px 12px rgba(37,99,235,0.18);
+    }
+    h3{
+      margin:10px 0 6px;
+      font-size:1.05rem;
+    }
+    p{margin:0 0 8px; line-height:1.85;}
+    ol,ul{
+      margin:6px 0 10px 20px;
+      line-height:1.85;
+    }
+    .math-block{
+      margin:8px 0;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#f8fafc;
+      border:1px solid rgba(37,99,235,0.15);
+    }
+    .answer-space{
+      margin:10px 0;
+      padding:12px;
+      border:1px dashed var(--border);
+      border-radius:12px;
+      min-height:160px;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.08);
+    }
+    .note{color:var(--muted);}
+    .eq-area{
+      border:1px dashed var(--border);
+      border-radius:10px;
+      background:#fff;
+      padding:10px 12px;
+      margin:10px 0;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.28);
+    }
+    .eq-blank{
+      display:inline-block;
+      min-width:120px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 12px;
+      vertical-align:middle;
+      background:#fff;
+      box-shadow:inset 0 0 0 2px rgba(37,99,235,0.22);
+    }
+    body:not(.teacher-mode) .eq-area,
+    body:not(.teacher-mode) .eq-blank{
+      color:transparent !important;
+      text-shadow:none !important;
+      user-select:none;
+      pointer-events:none;
+    }
+    body:not(.teacher-mode) .eq-area *{
+      color:transparent !important;
+    }
+    @media print{
+      body.print-student .eq-area,
+      body.print-student .eq-blank{
+        color:transparent !important;
+        user-select:none;
+        pointer-events:none;
+      }
+      body.print-teacher .eq-area,
+      body.print-teacher .eq-blank{
+        color:inherit !important;
+        user-select:auto;
+        pointer-events:auto;
+      }
+    }
+    @media (max-width:640px){
+      main.content{padding:20px 12px 52px;}
+      .section-card{padding:14px 12px;}
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async src="../../mathjax/es5/tex-chtml.js"></script>
+</head>
+<body class="student">
+  <header class="site">
+    <div>
+      <strong>理系数学｜微分</strong>
+    </div>
+    <div>
+      <button class="btn btn-primary" id="btn-teacher">モード切替</button>
+      <button class="btn" id="btn-print">印刷</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <p class="eyebrow">理系数学｜第12章</p>
+      <h1>微分</h1>
+    </div>
+
+    <section class="section-card">
+      <h2>一、微分と導関数</h2>
+      <h3>1. 微分係数</h3>
+      <p>関数 \(y=f(x)\) において，\(x=a\) のときの平均変化率の極限を微分係数という。</p>
+      <div class="eq-area">\[
+        f'(a)=\lim_{h \to 0}\frac{f(a+h)-f(a)}{h}
+      \]</div>
+      <h3>2. 導関数</h3>
+      <p>微分係数を \(x\) の関数として表したものが導関数である。</p>
+      <div class="eq-area">\[
+        f'(x)=\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}
+      \]</div>
+      <h3>3. 微分の書き方</h3>
+      <p>導関数は \(f'(x)\), \(y'\), \(\dfrac{dy}{dx}\), \(\dfrac{d}{dx}f(x)\) などで表す。</p>
+      <p><strong>例</strong> \(f(x)=x^2\) の微分係数と導関数を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        f'(a)=\lim_{h \to 0}\frac{(a+h)^2-a^2}{h}
+        =\lim_{h \to 0}(2a+h)=2a
+        \]
+        \[
+        f'(x)=2x
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>二、微分公式</h2>
+      <ol>
+        <li>\(\dfrac{d}{dx}(c)=\) <span class="eq-blank">\(0\)</span></li>
+        <li>\(\dfrac{d}{dx}(x^n)=\) <span class="eq-blank">\(n x^{n-1}\)</span></li>
+        <li>\(\dfrac{d}{dx}(a^x)=\) <span class="eq-blank">\(a^x \log a\)</span></li>
+        <li>\(\dfrac{d}{dx}(e^x)=\) <span class="eq-blank">\(e^x\)</span></li>
+        <li>\(\dfrac{d}{dx}(\log x)=\) <span class="eq-blank">\(\dfrac{1}{x}\)</span></li>
+        <li>\(\dfrac{d}{dx}(\sin x)=\) <span class="eq-blank">\(\cos x\)</span></li>
+        <li>\(\dfrac{d}{dx}(\cos x)=\) <span class="eq-blank">\(-\sin x\)</span></li>
+      </ol>
+      <p><strong>例</strong> \(y=3x^4-2e^x+\log x\) を微分する。</p>
+      <div class="teacher-only math-block">
+        \[
+        y'=12x^3-2e^x+\frac{1}{x}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>三、導関数の公式</h2>
+      <ol>
+        <li>\(\{k f(x)\}'=\) <span class="eq-blank">\(k f'(x)\)</span></li>
+        <li>\(\{f(x)\pm g(x)\}'=\) <span class="eq-blank">\(f'(x)\pm g'(x)\)</span></li>
+        <li>\(\{f(x)g(x)\}'=\) <span class="eq-blank">\(f'(x)g(x)+f(x)g'(x)\)</span></li>
+        <li>\(\left\{\dfrac{f(x)}{g(x)}\right\}'=\) <span class="eq-blank">\(\dfrac{f'(x)g(x)-f(x)g'(x)}{\{g(x)\}^2}\)</span></li>
+      </ol>
+      <p><strong>例1</strong> \(y=(x^2+1)(x^3-2x)\) を微分する。</p>
+      <div class="teacher-only math-block">
+        \[
+        y'=(2x)(x^3-2x)+(x^2+1)(3x^2-2)
+        =5x^4-3x^2-2
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+      <p><strong>例2</strong> \(y=\dfrac{x^2+1}{x-1}\) を微分する。</p>
+      <div class="teacher-only math-block">
+        \[
+        y'=\frac{2x(x-1)-(x^2+1)}{(x-1)^2}
+        =\frac{x^2-2x-1}{(x-1)^2}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>四、合成関数の微分法</h2>
+      <p>\(u=f(x)\), \(y=g(u)\) のとき，外側を微分してから内側を微分する。</p>
+      <div class="eq-area">\[
+        \frac{dy}{dx}=\frac{dy}{du}\cdot \frac{du}{dx}
+      \]</div>
+      <p><strong>例</strong> \(y=(3x^2+1)^5\), \(y=\sin(x^2)\) を微分する。</p>
+      <div class="teacher-only math-block">
+        \[
+        \frac{d}{dx}(3x^2+1)^5=5(3x^2+1)^4 \cdot 6x = 30x(3x^2+1)^4
+        \]
+        \[
+        \frac{d}{dx}\sin(x^2)=\cos(x^2)\cdot 2x
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>五、媒介変数表示と導関数</h2>
+      <p>\(x=x(t)\), \(y=y(t)\) で表された曲線では</p>
+      <div class="eq-area">\[
+        \frac{dy}{dx}=\frac{dy/dt}{dx/dt}
+      \]</div>
+      <p><strong>例</strong> \(x=t^2+1,\ y=t^3-t\) のとき \(\dfrac{dy}{dx}\) を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        \frac{dx}{dt}=2t,\qquad \frac{dy}{dt}=3t^2-1
+        \]
+        \[
+        \therefore \frac{dy}{dx}=\frac{3t^2-1}{2t}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>六、接線の方程式</h2>
+      <p>曲線 \(y=f(x)\) 上の点 \((a,f(a))\) における接線は</p>
+      <div class="eq-area">\[
+        y-f(a)=f'(a)(x-a)
+      \]</div>
+      <p><strong>例</strong> \(y=x^3-3x\) の \(x=1\) における接線を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        f(1)=-2,\quad f'(x)=3x^2-3,\quad f'(1)=0
+        \]
+        よって
+        \[
+        y=-2
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>七、導関数の符号と関数の増減</h2>
+      <ul>
+        <li>\(f'(x)&gt;0\) なら増加</li>
+        <li>\(f'(x)&lt;0\) なら減少</li>
+      </ul>
+      <p><strong>例</strong> \(f(x)=x^3-3x\) の増減を調べる。</p>
+      <div class="teacher-only math-block">
+        \[
+        f'(x)=3x^2-3=3(x-1)(x+1)
+        \]
+        よって
+        \[
+        (-\infty,-1),\ (1,\infty)\ \text{で増加},\quad (-1,1)\ \text{で減少}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>八、極大・極小</h2>
+      <p>導関数の符号が \(+\to-\) に変われば極大，\(-\to+\) に変われば極小である。</p>
+      <p>内点で極値をとる候補は，まず <span class="eq-blank">\(f'(a)=0\)</span> を調べる。</p>
+      <p><strong>例</strong> \(f(x)=x^3-3x\) の極大値・極小値を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        f'(-1)=0,\quad f'(1)=0
+        \]
+        \[
+        f(-1)=2,\quad f(1)=-2
+        \]
+        よって \(-1\) で極大値 \(2\)，\(1\) で極小値 \(-2\)。
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>九、最大値・最小値</h2>
+      <p>閉区間 \([a,b]\) では，極値の候補と端点の値をすべて比較する。</p>
+      <p><strong>例</strong> \(f(x)=x^3-3x\) の \([-2,2]\) における最大値・最小値を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        f(-2)=-2,\quad f(-1)=2,\quad f(1)=-2,\quad f(2)=2
+        \]
+        よって
+        \[
+        \text{最大値 } 2,\qquad \text{最小値 } -2
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>十、グラフの凹凸</h2>
+      <ul>
+        <li>\(f''(x)&gt;0\) なら下に凸</li>
+        <li>\(f''(x)&lt;0\) なら上に凸</li>
+      </ul>
+      <p><strong>例</strong> \(f(x)=x^3\) の凹凸を調べる。</p>
+      <div class="teacher-only math-block">
+        \[
+        f''(x)=6x
+        \]
+        よって \(x&lt;0\) で上に凸，\(x&gt;0\) で下に凸。
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>十一、変曲点</h2>
+      <p>\(f''(x)\) の符号が変わる点を変曲点という。</p>
+      <p><strong>例</strong> \(f(x)=x^3\) の変曲点を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        f''(x)=6x
+        \]
+        は \(x=0\) で符号が変わるので，変曲点は
+        \[
+        (0,0)
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>十二、二次導関数と極値</h2>
+      <ul>
+        <li>\(f'(a)=0,\ f''(a)&gt;0\) なら極小</li>
+        <li>\(f'(a)=0,\ f''(a)&lt;0\) なら極大</li>
+      </ul>
+      <p><strong>例</strong> \(f(x)=x^3-3x\) の極値を二次導関数で判定する。</p>
+      <div class="teacher-only math-block">
+        \[
+        f'(x)=3x^2-3,\qquad f''(x)=6x
+        \]
+        \[
+        f'(-1)=0,\ f''(-1)=-6&lt;0 \Rightarrow \text{極大}
+        \]
+        \[
+        f'(1)=0,\ f''(1)=6&gt;0 \Rightarrow \text{極小}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>十三、数直線上の速度と加速度</h2>
+      <p>位置 \(x=f(t)\) に対して，速度 \(v\)，加速度 \(a\) は</p>
+      <div class="eq-area">\[
+        v=\frac{dx}{dt}=f'(t),\qquad
+        a=\frac{dv}{dt}=f''(t)
+      \]</div>
+      <p><strong>例</strong> \(x=t^3-6t^2+9t\) の速度と加速度を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        v=3t^2-12t+9,\qquad a=6t-12
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>発展一、陰関数の微分</h2>
+      <p>\(x\) で両辺を微分し，\(\dfrac{dy}{dx}\) を含む項を整理する。</p>
+      <p><strong>例</strong> \(x^2+y^2=5\)，\(x^3+y^3=3xy\) のとき \(\dfrac{dy}{dx}\) を求める。</p>
+      <div class="teacher-only math-block">
+        \[
+        x^2+y^2=5 \Rightarrow 2x+2y\frac{dy}{dx}=0
+        \Rightarrow \frac{dy}{dx}=-\frac{x}{y}
+        \]
+        \[
+        x^3+y^3=3xy
+        \Rightarrow 3x^2+3y^2\frac{dy}{dx}=3y+3x\frac{dy}{dx}
+        \]
+        \[
+        \therefore \frac{dy}{dx}=\frac{y-x^2}{y^2-x}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>発展二、対数微分法</h2>
+      <p>指数や積・商が複雑な式では，まず両辺の対数をとってから微分する。</p>
+      <p><strong>例</strong> \(y=x^x\)，\(y=(\sin x)^x\) を微分する。</p>
+      <div class="teacher-only math-block">
+        \[
+        y=x^x \Rightarrow \log y = x \log x
+        \]
+        \[
+        \frac{y'}{y}=\log x+1
+        \Rightarrow y'=x^x(\log x+1)
+        \]
+        \[
+        y=(\sin x)^x \Rightarrow \log y = x\log(\sin x)
+        \]
+        \[
+        \frac{y'}{y}=\log(\sin x)+x\frac{\cos x}{\sin x}
+        \]
+      </div>
+      <div class="student-only math-block">
+        <div class="answer-space"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
