@@ -100,19 +100,19 @@
         display: grid; grid-template-columns: repeat(3, 1fr);
         grid-template-rows: repeat(5, 1fr); place-items: center;
         pointer-events: none; user-select: none; overflow: hidden;
-        color: rgba(54,92,131,.105); font: bold 21px Arial, sans-serif;
-        letter-spacing: 2px;
+        color: rgba(54,92,131,.105); font: bold 18px Arial, sans-serif;
+        letter-spacing: .025em; white-space: nowrap;
       }
       .online-watermark-layer > span { transform: rotate(-24deg); }
       @media screen and (max-width: 650px) {
-        body > .online-watermark-layer { grid-template-columns: repeat(2,1fr); font-size: 16px; }
+        body > .online-watermark-layer { grid-template-columns: repeat(2,1fr); font-size: clamp(11px, 3.7vw, 16px); }
         .online-watermark-layer > span:nth-child(n+11) { display: none; }
       }
       @media print {
         body > .online-watermark-layer {
           display: grid !important; position: fixed !important;
           print-color-adjust: exact; -webkit-print-color-adjust: exact;
-          font-size: 16pt;
+          font-size: 12pt;
         }
       }`;
     document.head.appendChild(style);
@@ -121,7 +121,7 @@
     layer.setAttribute('aria-hidden','true');
     for(let i = 0; i < 15; i++){
       const item = document.createElement('span');
-      item.textContent = 'WANG';
+      item.textContent = '無断転載禁止 ｜ WANG';
       layer.appendChild(item);
     }
     document.body.appendChild(layer);
